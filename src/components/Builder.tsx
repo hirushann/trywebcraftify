@@ -157,13 +157,7 @@ export default function Builder() {
           <p className={styles.noscript}>{track.noscript}</p>
         </noscript>
 
-        <form
-          className={styles.layout}
-          action={contact.email ? `mailto:${contact.email}` : undefined}
-          method="post"
-          encType="text/plain"
-          onSubmit={(e) => e.preventDefault()}
-        >
+        <form className={styles.layout} onSubmit={(e) => e.preventDefault()}>
           <div className={styles.choose}>
             <fieldset className={styles.q1}>
               <legend>{track.q1}</legend>
@@ -291,8 +285,10 @@ export default function Builder() {
               )}
             </div>
             {contact.email && (
+              // Without scripts the form itself goes to the mail program. The address sits on this button
+              // and not on the form, because a browser reads a form that posts to "mailto:" as not secure.
               <noscript>
-                <button type="submit" className="btn">
+                <button type="submit" className="btn" formAction={`mailto:${contact.email}`} formMethod="post" formEncType="text/plain">
                   {track.email}
                 </button>
               </noscript>
