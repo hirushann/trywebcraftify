@@ -6,11 +6,13 @@ import Proof from "@/components/Proof";
 import Ride from "@/components/Ride";
 import WorkList from "@/components/WorkList";
 import { products } from "@/data/products";
+import { services } from "@/data/services";
 import { home, site } from "@/data/site";
 import { work } from "@/data/work";
-import { pageMeta } from "@/lib/meta";
+import JsonLd from "@/components/JsonLd";
+import { organizationId, pageMeta } from "@/lib/meta";
 
-export const metadata = pageMeta("/", "WebCraftify | We build what your business runs on", site.description);
+export const metadata = pageMeta("/", "WebCraftify | Custom software, ERP, websites and Shopify", site.description);
 
 const DOOR: Record<string, string> = { peach: "#ffd9bd", honey: "#ffe9a8", blue: "#9db9ff" };
 
@@ -29,6 +31,25 @@ export default function Home() {
             </span>
           </a>
         ))}
+      </section>
+
+      <section className="section white" data-bg="#ffffff" data-rail="left">
+        <div className="wrap">
+          <h2 className="sectionTitle">{home.what.title}</h2>
+          <p className="lead">{home.what.text}</p>
+          <ul className={styles.what}>
+            {services
+              .filter((s) => s.slug !== "agencies")
+              .map((s) => (
+                <li key={s.slug}>
+                  <a href={`/${s.slug}/`}>
+                    <strong>{s.name}</strong>
+                    <span>{s.line}</span>
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </div>
       </section>
 
       <section className={`section navy ${styles.how}`} data-bg="#1e356a" data-tone="dark" data-rail="stops">
@@ -57,7 +78,7 @@ export default function Home() {
                 <p>
                   <strong>{a.name}</strong> {a.text}{" "}
                   <a href={a.href} className="textLink">
-                    More about it
+                    {a.link}
                   </a>
                 </p>
               </details>
@@ -84,6 +105,18 @@ export default function Home() {
       )}
 
       <LastScreen />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": `${site.url}/#website`,
+          name: site.name,
+          url: `${site.url}/`,
+          description: site.description,
+          inLanguage: "en",
+          publisher: { "@id": organizationId },
+        }}
+      />
     </>
   );
 }

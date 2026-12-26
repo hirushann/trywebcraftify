@@ -27,7 +27,7 @@
 .doorTitle {
   font-size: clamp(44px, 7.4vw, 128px);
   font-weight: 800;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   line-height: 0.94;
   text-wrap: balance;
 }
@@ -79,13 +79,18 @@
 .proofTitle {
   font-size: clamp(46px, 7vw, 128px);
   max-width: 14ch;
+  line-height: 1.12;
 }
+/* a box of its own height, so it pushes the lines apart and never lies on a letter */
 .figure {
+  display: inline-block;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  line-height: 1;
   background: var(--white);
   border-radius: 0.22em;
-  padding: 0 0.16em;
+  padding: 0.02em 0.16em 0.04em;
+  margin-block: 0.06em 0.12em;
   box-shadow: 0 0.08em 0 rgb(30 53 106 / 0.22);
 }
 
@@ -125,7 +130,7 @@
   list-style: none;
   font-size: clamp(30px, 4vw, 60px);
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 .answers summary::-webkit-details-marker {
@@ -265,5 +270,49 @@
     width: 168%;
     max-width: none;
     margin-inline: 0;
+  }
+}
+
+/* ---------- what we do: one sleeper for every service ---------- */
+
+.what {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 56px;
+}
+.what a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 28px clamp(22px, 3vw, 40px) 30px;
+  border-radius: var(--radius);
+  background: var(--ice);
+  box-shadow: 0 6px 0 rgb(30 53 106 / 0.2);
+  text-decoration: none;
+  transition: translate 0.25s var(--land);
+}
+.what a:hover {
+  translate: 0 -4px;
+}
+.what strong {
+  font-size: clamp(26px, 3vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.what span {
+  font-size: clamp(18px, 1.5vw, 21px);
+}
+@media (max-width: 760px) {
+  .what {
+    grid-template-columns: 1fr;
+    margin-top: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .what a {
+    transition: none;
   }
 }

@@ -2,9 +2,11 @@ import styles from "@/components/Page.module.css";
 import ProductList from "@/components/ProductList";
 import { products } from "@/data/products";
 import { emptyProducts } from "@/data/site";
-import { pageMeta } from "@/lib/meta";
+import JsonLd from "@/components/JsonLd";
+import { stillSet } from "@/lib/img";
+import { crumbs, pageMeta } from "@/lib/meta";
 
-export const metadata = pageMeta("/products/", "Products", "WebCraftify's own ready-made products.");
+export const metadata = pageMeta("/products/", "Products", "WebCraftify's own ready-made products.", { index: products.length > 0 });
 
 export default function ProductsPage() {
   return (
@@ -31,9 +33,10 @@ export default function ProductsPage() {
         </div>
         {!products.length && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img className={styles.wide} src="/wc/still-all.webp" alt="The whole machine running with many balls." width={1920} height={1080} loading="lazy" />
+          <img className={styles.wide} src="/wc/still-all.webp" srcSet={stillSet("/wc/still-all.webp")} sizes="100vw" alt="The whole machine running with many balls." width={1920} height={1080} loading="lazy" />
         )}
       </section>
+      <JsonLd data={crumbs("/products/", "Products")} />
     </>
   );
 }

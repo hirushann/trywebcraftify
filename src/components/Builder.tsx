@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { BallShape } from "./Ball";
 import { waLink } from "./Contact";
 import Glyph from "./Glyph";
-import StagingStrip from "./StagingStrip";
 import { contact } from "@/data/site";
 import { businesses, MAX_PROBLEMS, parts, problems, track, type PartId } from "@/data/track";
 import { reducedMotion } from "@/lib/scroll";
@@ -274,7 +273,6 @@ export default function Builder() {
                 />
               </label>
             ))}
-            <StagingStrip />
             <div className={styles.buttons}>
               {contact.whatsapp && (
                 <button type="button" className="btn" onClick={send("whatsapp")}>

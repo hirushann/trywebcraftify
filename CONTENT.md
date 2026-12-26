@@ -92,13 +92,30 @@ The two entries marked `dummy: true` are for testing. They show on your computer
 
 The steps are in `DEPLOY.md`: Part A for CloudPanel (Node.js app on port 3011), Part B for Cloudflare.
 
-## 6. Going live on trywebcraftify.com
+## 6. Search engines
 
-Do these when you are ready, not before.
+The site is open for search engines: `LIVE = true` in `src/data/site.ts`. Every build makes `sitemap.xml`, and `robots.txt` points to it.
 
-1. Fill in your contact details (section 1).
-2. In `src/data/site.ts`, change `LIVE = false` to `LIVE = true`. Pages can now be found by Google, and `sitemap.xml` is made.
-3. Delete the file `public/_headers`. It is what tells search engines to stay away.
-4. In `src/app/privacy/page.tsx`, check that the text is still true for your server.
-5. Point trywebcraftify.com to the site, then build and put it online again (`DEPLOY.md`).
-6. Open https://trywebcraftify.com/robots.txt and https://trywebcraftify.com/sitemap.xml to check them. Then add the site in Google Search Console.
+| What | Where |
+|---|---|
+| Title and description of a service page | `meta` of that service in `src/data/services.ts` |
+| The longer text of a service page | `fits` and `about` of that service in `src/data/services.ts` |
+| Title and description of Home | `src/app/page.tsx` and `description` in `src/data/site.ts` |
+| Which pages are in the sitemap | `pages` in `src/data/site.ts` |
+
+- Keep a title under about 60 characters and a description under about 160.
+- Products and Work stay out of Google and out of the sitemap while their lists are empty. They join by themselves when you add the first one.
+- To close the site again, set `LIVE = false`. Every page then says "noindex" and the sitemap is removed.
+- After the site is online: open https://trywebcraftify.com/robots.txt and https://trywebcraftify.com/sitemap.xml to check them, add the site in Google Search Console and submit `sitemap.xml` there.
+- Email and WhatsApp are filled in. Phone, address, LinkedIn, Facebook and Instagram are still empty and stay hidden until you add them (section 1).
+- Still to do by you: check that the text in `src/app/privacy/page.tsx` is true for your server.
+
+## 7. Pictures
+
+The stills and the logo in `public/wc` have lighter copies for phones (`still-shop-960.webp`, `logo-340.webp` and so on). When you replace a still or the logo, keep the same file name and size, then run:
+
+```bash
+npm run images
+```
+
+It makes the lighter copies again. Then build and put the site online.

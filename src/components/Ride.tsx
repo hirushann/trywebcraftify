@@ -6,6 +6,7 @@ import { departments, stations } from "@/data/site";
 import { getLenis, reducedMotion, rollTo } from "@/lib/scroll";
 import { createTicks } from "@/lib/ticks";
 import type { Track } from "@/lib/track";
+import { posterSizes, stillSet } from "@/lib/img";
 import styles from "./Ride.module.css";
 
 /** Where each station stands on the scroll, until the track has loaded and tells us. */
@@ -260,7 +261,7 @@ export default function Ride() {
     <section ref={section} id="ride" className={styles.ride} data-bg="#c4d6ff" aria-label="The ride: how a customer travels">
       <div className={styles.screen}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={styles.poster} src="/wc/still-found.webp" alt="" width={1920} height={1080} fetchPriority="high" />
+        <img className={styles.poster} src="/wc/still-found.webp" srcSet={stillSet("/wc/still-found.webp")} sizes={posterSizes} alt="" width={1920} height={1080} fetchPriority="high" />
         <div className={styles.stage} data-final={active === stations.length - 1}>
           <canvas ref={canvas} className={styles.canvas} aria-hidden="true" />
         </div>
@@ -280,7 +281,7 @@ export default function Ride() {
               data-anim={on && moved}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className={styles.still} src={s.still} alt={s.alt} width={1920} height={1080} loading={i ? "lazy" : "eager"} />
+              <img className={styles.still} src={s.still} srcSet={stillSet(s.still)} sizes={i ? "(max-width: 1100px) 100vw, 1100px" : posterSizes} alt={s.alt} width={1920} height={1080} loading={i ? "lazy" : "eager"} />
               <div className={styles.text}>
                 <Title className={i === 0 ? styles.opening : styles.title}>{s.title}</Title>
                 <p>{s.text}</p>

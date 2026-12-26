@@ -3,6 +3,7 @@ import { products } from "@/data/products";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
 import { work } from "@/data/work";
+import { logoSet } from "@/lib/img";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
@@ -18,7 +19,7 @@ export default function Footer() {
   return (
     <footer className={styles.footer} data-bg="#ffffff" id="pages">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/wc/logo.webp" alt="WebCraftify" width={260} height={59} loading="lazy" className={styles.logo} />
+      <img src="/wc/logo.webp" srcSet={logoSet("/wc/logo.webp")} sizes="260px" alt="WebCraftify" width={260} height={59} loading="lazy" className={styles.logo} />
       <nav aria-label="Footer">
         <ul className={styles.links}>
           {links.map((l) => (

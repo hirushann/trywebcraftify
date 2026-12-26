@@ -1,9 +1,10 @@
 import styles from "@/components/Page.module.css";
 import WorkList from "@/components/WorkList";
 import { work } from "@/data/work";
-import { pageMeta } from "@/lib/meta";
+import JsonLd from "@/components/JsonLd";
+import { crumbs, pageMeta } from "@/lib/meta";
 
-export const metadata = pageMeta("/work/", "Work", "Projects built by WebCraftify: the problem, what we built and what came of it.");
+export const metadata = pageMeta("/work/", "Work", "Projects built by WebCraftify: the problem, what we built and what came of it.", { index: work.length > 0 });
 
 export default function WorkPage() {
   return (
@@ -30,6 +31,7 @@ export default function WorkPage() {
           </div>
         </div>
       </section>
+      <JsonLd data={crumbs("/work/", "Work")} />
     </>
   );
 }

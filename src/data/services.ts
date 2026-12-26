@@ -5,6 +5,8 @@ export type Service = {
   slug: "software" | "erp" | "websites" | "shopify" | "marketing" | "social-media" | "agencies";
   /** The word in the menu. */
   word: string;
+  /** The full name of the service, shown above the question and used by search engines. */
+  name: string;
   /** Page colour, a token from globals.css. */
   colour: "honey" | "blue" | "ice" | "peach" | "mint" | "navy";
   still: string;
@@ -13,6 +15,15 @@ export type Service = {
   intro: string;
   makesTitle: string;
   makes: string[];
+  /** Three situations in which this service is the right one. */
+  fits: string[];
+  /** One line for the list of services on Home. */
+  line: string;
+  /** The longer explanation: a title and three short parts. The last part may end with a link. */
+  about: {
+    title: string;
+    parts: { title: string; text: string[]; link?: { text: string; href: string; label: string } }[];
+  };
   /** The part of the track that is highlighted. */
   part: PartId | null;
   trackTitle: string;
@@ -27,6 +38,7 @@ export const services: Service[] = [
   {
     slug: "software",
     word: "Software",
+    name: "Custom software",
     colour: "honey",
     still: "/wc/still-software.webp",
     stillAlt: "A tall orange wheel lifts the ball to a higher rail.",
@@ -42,6 +54,38 @@ export const services: Service[] = [
       "Point of sale",
       "Connections between systems you already use",
     ],
+    fits: [
+      "The same work comes back every day and follows rules.",
+      "A spreadsheet has quietly become the system, and it is starting to break.",
+      "Two systems hold the same data, and somebody types it over from one to the other.",
+    ],
+    line: "Tools built around the way you work, in Next.js and Laravel.",
+    about: {
+      title: "Custom software, in plain words",
+      parts: [
+        {
+          title: "When custom software is the right choice",
+          text: [
+            "Ready-made software is built for the average company. It is the right choice when your work looks like everybody else's.",
+            "Custom software is the right choice when it does not: when your team bends its day around a tool, keeps a spreadsheet next to it for what the tool cannot do, or pays for a large package to use one small part of it.",
+          ],
+        },
+        {
+          title: "What it looks like in practice",
+          text: [
+            "It can be small. A booking system that fills the calendar by itself. An order system that sends each order to the right person. A customer portal where clients find their own documents. A dashboard that shows today's numbers without anyone making a report.",
+          ],
+        },
+        {
+          title: "How we build it",
+          text: [
+            "We start with the work itself: who does what, in which order, and where it gets stuck. Then we build the smallest part that is useful and put it in your hands early, so you can try it with real work.",
+            "We build web applications with Next.js and Laravel. They run in a browser, on a computer and on a phone.",
+          ],
+          link: { text: "One system for the whole company?", href: "/erp/", label: "See ERP systems" },
+        },
+      ],
+    },
     part: "wheel",
     trackTitle: "The wheel does the lifting",
     trackText:
@@ -53,14 +97,15 @@ export const services: Service[] = [
     ],
     pick: "spreadsheets",
     meta: {
-      title: "Custom software",
+      title: "Custom software development for your business",
       description:
-        "Internal tools, booking and order systems, customer portals, dashboards and point of sale, built with Next.js and Laravel.",
+        "Custom software built around the way you work: internal tools, booking and order systems, customer portals, dashboards and point of sale, in Next.js and Laravel.",
     },
   },
   {
     slug: "erp",
     word: "ERP",
+    name: "ERP systems",
     colour: "blue",
     still: "/wc/still-erp.webp",
     stillAlt: "Five coloured balls roll side by side, held together by one orange beam.",
@@ -78,6 +123,39 @@ export const services: Service[] = [
       "Reports",
       "A history of changes",
     ],
+    fits: [
+      "Sales, stock and finance each keep their own numbers, and the numbers differ.",
+      "The same figure is typed in more than once.",
+      "You want to start small: one department first, the next when it runs.",
+    ],
+    line: "Sales, stock, finance, people and purchasing in one system.",
+    about: {
+      title: "ERP, in plain words",
+      parts: [
+        {
+          title: "What an ERP system is",
+          text: [
+            "ERP stands for enterprise resource planning. In plain words: one system and one set of records for the whole company.",
+            "A sale is entered once. Stock, finance and reports read that same entry, so the numbers agree because they are the same numbers.",
+          ],
+        },
+        {
+          title: "One department at a time",
+          text: [
+            "Nobody has to switch everything in one weekend. One department goes first, with its own real data. When that runs, the next one joins the same system.",
+            "Roles and permissions decide who sees and changes what, and the history of changes shows who changed a figure and when.",
+          ],
+        },
+        {
+          title: "ERP for a business in Sri Lanka",
+          text: [
+            "We build for the way business is done here: prices in rupees, customers who order on WhatsApp, and screens kept simple for the staff who use them every day.",
+            "You do not need to be a large company. A shop with a store room has the same problem on a smaller scale: the same figures kept in several places.",
+          ],
+          link: { text: "Need one tool first, not a whole system?", href: "/software/", label: "See custom software" },
+        },
+      ],
+    },
     part: "beam",
     trackTitle: "The beam keeps everyone level",
     trackText:
@@ -89,14 +167,15 @@ export const services: Service[] = [
     ],
     pick: "type-twice",
     meta: {
-      title: "ERP systems",
+      title: "ERP systems for businesses in Sri Lanka",
       description:
-        "One ERP system for sales, purchasing, stock, finance and people, with roles, reports and a history of changes.",
+        "One ERP system for sales, purchasing, stock, finance and people, with roles, reports and a history of changes. Start with one department and grow from there.",
     },
   },
   {
     slug: "websites",
     word: "Websites",
+    name: "Websites",
     colour: "ice",
     still: "/wc/still-site.webp",
     stillAlt: "The ball rolls through a round door in a large browser window.",
@@ -112,6 +191,39 @@ export const services: Service[] = [
       "Easy to edit",
       "Ready for Google",
     ],
+    fits: [
+      "Your site started as a template, and it looks like one.",
+      "It is slow on a phone with a weak connection.",
+      "Changing one line of text means asking a developer.",
+    ],
+    line: "Designed from zero and built in Next.js or WordPress.",
+    about: {
+      title: "How we make a website",
+      parts: [
+        {
+          title: "A website designed for your business",
+          text: [
+            "A template is made to suit thousands of companies, so it says nothing about yours. We begin with what your visitors need to find and what you want them to do next, and we draw the pages around that.",
+            "Structure and look are agreed before any code is written.",
+          ],
+        },
+        {
+          title: "Next.js or WordPress",
+          text: [
+            "WordPress suits a site with a lot of content that your own team edits: news, articles, many pages. Next.js suits a site where speed and design matter most. This site is built with it.",
+            "We build in both, and we tell you which one fits and why.",
+          ],
+        },
+        {
+          title: "Fast, and ready for Google",
+          text: [
+            "Many visitors arrive on a phone with a weak connection. We keep pages light, so they open quickly there too.",
+            "Every page gets a clear title, a description and a structure that search engines can read. That makes the site ready to be found. Getting it found is the work of marketing.",
+          ],
+          link: { text: "Want more visitors?", href: "/marketing/", label: "See marketing" },
+        },
+      ],
+    },
     part: "window",
     trackTitle: "The door to everything else",
     trackText:
@@ -123,29 +235,63 @@ export const services: Service[] = [
     ],
     pick: "old-website",
     meta: {
-      title: "Websites in Next.js and WordPress",
+      title: "Website design in Next.js and WordPress",
       description:
-        "Websites designed from zero, fast on a phone with a weak connection, easy to edit and ready for Google.",
+        "Websites designed from zero for your business and built in Next.js or WordPress: fast on a phone with a weak connection, easy to edit and ready for Google.",
     },
   },
   {
     slug: "shopify",
     word: "Shopify",
+    name: "Shopify stores",
     colour: "peach",
     still: "/wc/still-shop.webp",
     stillAlt: "The ball passes a small shop with a striped awning and stacked parcels.",
     question: "People look, but they don't buy.",
     intro:
-      "Often something is in the way: a slow page, an unclear price, a long checkout. We look at the path from product to payment and clear it.",
+      "Often something is in the way: a slow page, an unclear price, a long checkout. We build and redesign Shopify stores, and we clear the path from product to payment.",
     makesTitle: "What we make",
     makes: [
-      "New stores",
-      "Redesigns",
+      "New Shopify stores",
+      "Redesigns of the store you have",
       "Own themes",
       "Product import",
       "Payments and delivery set up",
       "A connection with your stock",
     ],
+    fits: [
+      "You want to sell online and have no store yet.",
+      "You have a Shopify store, and visitors leave before they pay.",
+      "The stock on your shelf and the stock in your store do not match.",
+    ],
+    line: "New stores and redesigns that are easy to run.",
+    about: {
+      title: "Your Shopify store, from product to payment",
+      parts: [
+        {
+          title: "A Shopify store that is easy to run",
+          text: [
+            "Shopify takes care of the cart, the checkout and the hosting. That leaves the things that make a store yours: how it looks, how products are shown and how easy it is to pay.",
+            "We set the store up so that you can add products, change prices and handle orders yourself.",
+          ],
+        },
+        {
+          title: "Redesign of a store you already have",
+          text: [
+            "You do not have to start again. Your products, customers and orders stay. We rebuild what visitors see: the theme, the product pages and the way to the checkout.",
+            "We write our own Shopify themes, so your store does not look like the next one.",
+          ],
+        },
+        {
+          title: "Payments, delivery and stock",
+          text: [
+            "A store has to work after the order as well. We set up payments and delivery, and we import your products from a spreadsheet.",
+            "If you keep stock in another system, we can connect it, so the store shows what is really on the shelf.",
+          ],
+          link: { text: "Want sales, stock and finance in one system?", href: "/erp/", label: "See ERP systems" },
+        },
+      ],
+    },
     part: "awning",
     trackTitle: "The counter of the whole track",
     trackText:
@@ -157,20 +303,21 @@ export const services: Service[] = [
     ],
     pick: "sell-online",
     meta: {
-      title: "Shopify stores",
+      title: "Shopify store design and development",
       description:
-        "New Shopify stores, redesigns, own themes, product import, payments and delivery set up, and a connection with stock.",
+        "New Shopify stores and redesigns: our own themes, product import, payments and delivery set up, and a connection with your stock, so the way to payment is clear.",
     },
   },
   {
     slug: "marketing",
     word: "Marketing",
+    name: "Marketing",
     colour: "ice",
     still: "/wc/still-found.webp",
     stillAlt: "An orange ball rolls round a large white bowl at the start of the track.",
     question: "The site is good, but nobody comes.",
     intro:
-      "A good site still needs a way in. We work on search, ads and social media, and we tell you every month what it did.",
+      "A good site still needs a way in. That is what marketing is for: we work on search (SEO), ads and social media, and we tell you every month what it did.",
     makesTitle: "What we do",
     makes: [
       "SEO",
@@ -179,6 +326,38 @@ export const services: Service[] = [
       "Content",
       "A monthly report in plain language",
     ],
+    fits: [
+      "The website is good, but few people find it.",
+      "You pay for ads and cannot tell what they bring.",
+      "Nobody in the team has time to write.",
+    ],
+    line: "SEO, ads and content, with a report you can read.",
+    about: {
+      title: "SEO, ads and content",
+      parts: [
+        {
+          title: "SEO: being found on Google",
+          text: [
+            "SEO, search engine optimisation, is the work that helps your pages show up when people search for what you sell. It starts on your own site: pages that load fast, clear titles, and text that answers the questions people really ask.",
+            "After that it is steady work, month after month. We do that work, and we promise no position, because nobody controls Google.",
+          ],
+        },
+        {
+          title: "Ads",
+          text: [
+            "Ads bring visitors quickly, and they stop when you stop paying. We set them up, watch what they bring and tell you plainly what they cost and what came of it.",
+          ],
+        },
+        {
+          title: "Content, and a report you can read",
+          text: [
+            "Content is the text and pictures that help people trust you before they get in touch. We write it. You tell us what is true about your business.",
+            "Every month you get a report in plain language: what we did, what happened and what we will do next.",
+          ],
+          link: { text: "Posting takes its own time.", href: "/social-media/", label: "See social media management" },
+        },
+      ],
+    },
     part: "bowl",
     trackTitle: "The bowl at the top",
     trackText:
@@ -190,19 +369,21 @@ export const services: Service[] = [
     ],
     pick: "nobody-finds",
     meta: {
-      title: "Marketing",
-      description: "SEO, ads, social media management, content and a monthly report in plain language.",
+      title: "Digital marketing: SEO, ads and content",
+      description:
+        "Marketing that brings people to your website: SEO, ads, social media management and content, with a monthly report in plain language.",
     },
   },
   {
     slug: "social-media",
     word: "Social media",
+    name: "Social media management",
     colour: "mint",
     still: "/wc/still-reports.webp",
     stillAlt: "The ball jumps up a row of bars under the bowl, each bar higher than the last.",
     question: "Our last post was months ago. Who has time?",
     intro:
-      "You have a business to run, so posting keeps slipping. We take it over: we plan it with you, make the posts, publish them and tell you every month what happened.",
+      "You have a business to run, so posting keeps slipping. With social media management we take it over: we plan it with you, make the posts, publish them and tell you every month what happened.",
     makesTitle: "What we do",
     makes: [
       "A posting plan",
@@ -211,6 +392,39 @@ export const services: Service[] = [
       "Content that matches your website and shop",
       "A monthly report in plain language",
     ],
+    fits: [
+      "Your pages exist, but the last post is old.",
+      "Posting falls to whoever has a spare minute.",
+      "Your posts, your website and your shop each look like a different company.",
+    ],
+    line: "Planned, written, designed and published for you.",
+    about: {
+      title: "How social media management works",
+      parts: [
+        {
+          title: "What social media management is",
+          text: [
+            "It means somebody looks after your pages every week, so they never go quiet. That covers the plan, the writing, the design, the publishing and the report.",
+            "You stay in charge of what is said. We do the work of saying it.",
+          ],
+        },
+        {
+          title: "A plan before the first post",
+          text: [
+            "We start with a posting plan: what you want to be known for, what is coming up in your business, and how often it makes sense to post. You see the plan first.",
+            "Then the posts are written and designed to match your website and your shop, so people recognise you everywhere.",
+          ],
+        },
+        {
+          title: "Honest about results",
+          text: [
+            "Nobody controls how many people follow or like a page, so we promise no numbers.",
+            "What you get is the work: regular posts that are true about your business, and a monthly report in plain language that shows what happened.",
+          ],
+          link: { text: "It works on its own, or together with SEO and ads.", href: "/marketing/", label: "See marketing" },
+        },
+      ],
+    },
     part: "bowl",
     trackTitle: "It helps fill the bowl",
     trackText:
@@ -222,19 +436,21 @@ export const services: Service[] = [
     ],
     pick: "quiet-social",
     meta: {
-      title: "Social media management",
-      description: "Social media management: a posting plan, posts written and designed, publishing and a monthly report in plain language.",
+      title: "Social media management for businesses",
+      description:
+        "Social media management for your business: a posting plan, posts written and designed, publishing on your pages and a monthly report in plain language.",
     },
   },
   {
     slug: "agencies",
     word: "Agencies",
+    name: "For agencies",
     colour: "navy",
     still: "/wc/still-all.webp",
     stillAlt: "The whole machine: bowl, website, shop, wheel, lanes and bars, with many balls rolling.",
     question: "We sold it. Now who builds it?",
     intro:
-      "We do, under your name. You keep the client and the relationship. We are the hands that build software, websites and stores.",
+      "We do, under your name. You keep the client and the relationship. We are the development team behind your agency: the hands that build software, websites and stores.",
     makesTitle: "How it works",
     makes: [
       "Work under your name",
@@ -243,6 +459,38 @@ export const services: Service[] = [
       "Your tools and way of working",
       "An NDA is fine",
     ],
+    fits: [
+      "You sold a project your team cannot build alone.",
+      "Your developers are full and the deadline stays where it is.",
+      "A client asks for something outside what you do: a store, a system, an app.",
+    ],
+    line: "Development under your agency's name.",
+    about: {
+      title: "White-label development for agencies",
+      parts: [
+        {
+          title: "What white-label means",
+          text: [
+            "White-label means the work carries your name, not ours. Your client deals with you. We build in the background, and an NDA is fine.",
+          ],
+        },
+        {
+          title: "What we build for agencies",
+          text: [
+            "Custom software, ERP systems, websites in Next.js and WordPress, and Shopify stores.",
+            "Take one part of a project or hand us the whole build. We work from your design, or we design it if you prefer.",
+          ],
+        },
+        {
+          title: "How we fit into your team",
+          text: [
+            "You talk directly to the developers who write the code, with nobody in between.",
+            "We use your tools and follow your way of working, so for your team it feels like more hands, not a second process.",
+          ],
+          link: { text: "See what we build:", href: "/software/", label: "Custom software" },
+        },
+      ],
+    },
     part: null,
     trackTitle: "Take one part, or the whole track",
     trackText:
@@ -254,9 +502,9 @@ export const services: Service[] = [
     ],
     pick: "too-much-work",
     meta: {
-      title: "For agencies",
+      title: "White-label development for agencies",
       description:
-        "Work under your name: direct contact with developers, your design or ours, your tools and way of working.",
+        "White-label development for agencies: we build software, websites and Shopify stores under your name, in direct contact with our developers.",
     },
   },
 ];

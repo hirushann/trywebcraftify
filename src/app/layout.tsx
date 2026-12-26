@@ -8,6 +8,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import { products } from "@/data/products";
 import { contact, LIVE, site } from "@/data/site";
 import { work } from "@/data/work";
+import { organizationId } from "@/lib/meta";
 import "./globals.css";
 
 const font = Rethink_Sans({
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": organizationId,
     name: site.name,
     url: `${site.url}/`,
     logo: `${site.url}/wc/logo.webp`,

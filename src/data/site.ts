@@ -1,14 +1,14 @@
 // Everything about the company and the Home page. See CONTENT.md.
 
-/** false = staging: every page is noindex and there is no sitemap. */
-export const LIVE = false;
+/** true = open for search engines, with a sitemap. false = every page is noindex and there is no sitemap. */
+export const LIVE = true;
 
 export const site = {
   name: "WebCraftify",
   tagline: "We build what your business runs on.",
   url: "https://trywebcraftify.com",
   description:
-    "WebCraftify builds custom software, ERP systems, Next.js websites, Shopify stores and WordPress sites, and does the marketing and social media management that bring people in.",
+    "WebCraftify builds custom software, ERP systems, websites and Shopify stores, and does the marketing and social media management that bring people in.",
   copyright: "© 2026 WebCraftify",
 };
 
@@ -24,8 +24,8 @@ export type Contact = {
 };
 
 export const contact: Contact = {
-  email: null,
-  whatsapp: null,
+  email: "hirushan.perera2000@gmail.com",
+  whatsapp: "94701260560",
   phone: null,
   address: null,
   linkedin: null,
@@ -153,6 +153,10 @@ export const home = {
       colour: "blue",
     },
   ],
+  what: {
+    title: "What we do",
+    text: "Custom software, ERP systems, websites, Shopify stores, marketing and social media management, for businesses in Sri Lanka and startups anywhere. Take one, or let them work together.",
+  },
   how: {
     title: "How we work",
     stops: [
@@ -170,10 +174,10 @@ export const home = {
   which: {
     title: "Which one do I need?",
     answers: [
-      { name: "WordPress", text: "for sites with a lot of content that you want to edit yourself.", href: "/websites/" },
-      { name: "Shopify", text: "when selling is the main thing.", href: "/shopify/" },
-      { name: "Next.js", text: "when speed and design matter most.", href: "/websites/" },
-      { name: "Custom software", text: "when nothing on the shelf fits how you work.", href: "/software/" },
+      { name: "WordPress", text: "for sites with a lot of content that you want to edit yourself.", href: "/websites/", link: "See websites" },
+      { name: "Shopify", text: "when selling is the main thing.", href: "/shopify/", link: "See Shopify stores" },
+      { name: "Next.js", text: "when speed and design matter most.", href: "/websites/", link: "See websites" },
+      { name: "Custom software", text: "when nothing on the shelf fits how you work.", href: "/software/", link: "See custom software" },
     ],
   },
   last: { title: "Ready when you are." },

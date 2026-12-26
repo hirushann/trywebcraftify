@@ -45,7 +45,7 @@ fieldset.q2 {
 .layout legend {
   font-size: clamp(30px, 3vw, 44px);
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   line-height: 1;
   margin-bottom: 18px;
 }

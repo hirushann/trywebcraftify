@@ -1,9 +1,22 @@
 import { contactLinks } from "@/components/Contact";
 import styles from "@/components/Page.module.css";
-import StagingStrip from "@/components/StagingStrip";
-import { pageMeta } from "@/lib/meta";
+import JsonLd from "@/components/JsonLd";
+import { crumbs, pageMeta } from "@/lib/meta";
 
-export const metadata = pageMeta("/contact/", "Contact", "Reach WebCraftify, or make your plan first with Build your track.");
+export const metadata = pageMeta("/contact/", "Contact", "Reach WebCraftify about software, ERP, a website, a Shopify store or marketing, or make your plan first with Build your track.");
+
+/** A long email address may break after the @, never in the middle of a word. */
+const breakable = (value: string) => {
+  const at = value.indexOf("@");
+  if (at < 0) return value;
+  return (
+    <>
+      {value.slice(0, at + 1)}
+      <wbr />
+      {value.slice(at + 1)}
+    </>
+  );
+};
 
 export default function ContactPage() {
   const reach = contactLinks();
@@ -17,16 +30,13 @@ export default function ContactPage() {
               {reach.map((c) => (
                 <li key={c.label}>
                   <span>{c.label}</span>
-                  {c.href ? <a href={c.href}>{c.value}</a> : <strong>{c.value}</strong>}
+                  {c.href ? <a href={c.href}>{breakable(c.value)}</a> : <strong>{c.value}</strong>}
                 </li>
               ))}
             </ul>
           ) : (
             <p className="lead">Make your plan with two questions, then copy it. It says in your own words what you need.</p>
           )}
-          <div className={styles.strip}>
-            <StagingStrip />
-          </div>
         </div>
       </section>
       <section className={`section white ${styles.end}`} data-bg="#ffffff" data-rail="drop">
@@ -39,6 +49,7 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+      <JsonLd data={crumbs("/contact/", "Contact")} />
     </>
   );
 }

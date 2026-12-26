@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { services } from "@/data/services";
 import { getLenis } from "@/lib/scroll";
+import { logoSet } from "@/lib/img";
 import styles from "./Header.module.css";
 
 const words = services.filter((s) => s.slug !== "agencies");
@@ -99,7 +100,7 @@ export default function Header({ hasProducts, hasWork }: { hasProducts: boolean;
     >
       <a href="/" className={styles.logo}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logo} alt="WebCraftify, home" width={170} height={39} />
+        <img src={logo} srcSet={logoSet(logo)} sizes="(max-width: 920px) 150px, 170px" alt="WebCraftify, home" width={170} height={39} />
       </a>
 
       <nav className={styles.nav} aria-label="Main">
@@ -134,7 +135,7 @@ export default function Header({ hasProducts, hasWork }: { hasProducts: boolean;
       <dialog ref={menu} className={styles.menu} data-tone="dark" aria-label="Menu" onClose={() => getLenis()?.start()} data-lenis-prevent>
         <div className={styles.menuTop}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/wc/logo-dark.webp" alt="" width={170} height={39} loading="lazy" />
+          <img src="/wc/logo-dark.webp" srcSet={logoSet("/wc/logo-dark.webp")} sizes="170px" alt="" width={170} height={39} loading="lazy" />
           <button type="button" onClick={closeMenu} className={styles.close}>
             Close
           </button>
