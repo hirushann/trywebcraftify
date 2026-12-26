@@ -1,0 +1,118 @@
+/* the simple pages: products, work, contact, privacy, 404 */
+
+.top {
+  min-height: 72svh;
+  padding-top: calc(var(--header) + 72px);
+}
+.title {
+  font-size: clamp(48px, 8vw, 146px);
+  max-width: 12ch;
+}
+.big {
+  font-size: clamp(44px, 6.4vw, 108px);
+}
+.prose {
+  margin: 36px 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: clamp(19px, 1.7vw, 23px);
+}
+
+.reach {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  margin-top: 48px;
+}
+.reach li {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+}
+.reach a,
+.reach strong {
+  font-size: clamp(32px, 6vw, 96px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.strip {
+  margin-top: 32px;
+}
+
+.end {
+  text-align: center;
+}
+.endButton {
+  margin-top: 130px;
+}
+.endButton :global(.btn) {
+  min-height: 72px;
+  padding-inline: 48px;
+  font-size: 23px;
+}
+.wide {
+  width: 100%;
+  height: auto;
+  margin-top: 16px;
+}
+
+/* ---------- 404 ---------- */
+
+.lost {
+  min-height: 100svh;
+  overflow: hidden;
+  padding-top: calc(var(--header) + 72px);
+  padding-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.lost > div {
+  width: 100%;
+}
+.lost :global(.btn) {
+  margin-top: 36px;
+}
+.air {
+  width: 100%;
+  height: auto;
+  max-height: 46svh;
+  overflow: visible;
+}
+.fall {
+  animation: fall 3.2s infinite;
+}
+.spin {
+  animation: spin 3.2s linear infinite;
+}
+@keyframes fall {
+  0% {
+    transform: translate(40px, 78px);
+    animation-timing-function: linear;
+  }
+  48% {
+    transform: translate(430px, 78px);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.7, 0.4);
+  }
+  78%,
+  100% {
+    transform: translate(600px, 640px);
+  }
+}
+@keyframes spin {
+  48% {
+    transform: rotate(740deg);
+  }
+  100% {
+    transform: rotate(1040deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fall {
+    animation: none;
+    transform: translate(520px, 250px);
+  }
+}

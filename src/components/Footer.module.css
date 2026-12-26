@@ -1,0 +1,32 @@
+.footer {
+  position: relative;
+  background: var(--white);
+  padding: 72px var(--gutter) 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.logo {
+  width: 260px;
+  height: auto;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+.links a,
+.links span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.links a:hover {
+  text-decoration: underline;
+}
+.copy {
+  font-size: 16px;
+}

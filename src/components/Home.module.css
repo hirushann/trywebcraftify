@@ -1,0 +1,269 @@
+/* ---------- three doors ---------- */
+
+.doors {
+  position: relative;
+}
+.door {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  min-height: 46vh;
+  padding: 72px var(--gutter);
+  text-decoration: none;
+  transition: min-height 0.55s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+/* the crossing of the rail needs room above the first door */
+.door:first-child {
+  padding-top: 170px;
+}
+.doorTitle,
+.doorText {
+  display: block;
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+}
+.doorTitle {
+  font-size: clamp(44px, 7.4vw, 128px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+.doorText {
+  font-size: clamp(19px, 1.7vw, 23px);
+}
+.doorLink {
+  display: inline-block;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  margin-left: 0.4em;
+}
+.door:hover,
+.door:focus-visible {
+  min-height: 56vh;
+}
+.door:focus-visible {
+  outline-offset: -10px;
+}
+
+/* ---------- how we work ---------- */
+
+.how {
+  padding-bottom: 190px;
+}
+.stops {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  padding-top: 190px;
+  margin-top: 16px;
+}
+.stops h3 {
+  font-size: clamp(30px, 3vw, 46px);
+  margin-bottom: 12px;
+}
+
+/* ---------- this page proves it ---------- */
+
+.proof {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+}
+.proof > div {
+  width: 100%;
+}
+.proofTitle {
+  font-size: clamp(46px, 7vw, 128px);
+  max-width: 14ch;
+}
+.figure {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  background: var(--white);
+  border-radius: 0.22em;
+  padding: 0 0.16em;
+  box-shadow: 0 0.08em 0 rgb(30 53 106 / 0.22);
+}
+
+/* ---------- which one ---------- */
+
+.answers {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.answers details {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  interpolate-size: allow-keywords;
+}
+.answers details::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 0.45s cubic-bezier(0.3, 1.2, 0.5, 1),
+    content-visibility 0.45s allow-discrete;
+}
+.answers details[open]::details-content {
+  height: auto;
+}
+/* each answer is a sleeper that folds open */
+.answers summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 92px;
+  padding: 16px 30px;
+  cursor: pointer;
+  list-style: none;
+  font-size: clamp(30px, 4vw, 60px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.answers summary::-webkit-details-marker {
+  display: none;
+}
+.answers summary::after {
+  content: "";
+  flex: none;
+  width: 34px;
+  height: 34px;
+  background: var(--navy);
+  clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%);
+  transition: transform 0.4s var(--land);
+}
+.answers details[open] summary::after {
+  transform: rotate(45deg);
+}
+.answers p {
+  padding: 0 30px 28px;
+  font-size: clamp(19px, 1.7vw, 23px);
+}
+
+/* ---------- last screen ---------- */
+
+.last {
+  padding-bottom: 0;
+  overflow: hidden;
+  text-align: center;
+}
+.lastActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px 32px;
+  margin-top: 150px;
+}
+.catch {
+  min-height: 72px;
+  padding-inline: 48px;
+  font-size: 23px;
+}
+.machine {
+  display: block;
+  width: calc(100% + 2 * var(--gutter));
+  max-width: 1920px;
+  height: auto;
+  margin: 8px calc(-1 * var(--gutter)) 0;
+  position: relative;
+  left: 50%;
+  translate: -50%;
+}
+
+/* ---------- products ---------- */
+
+.products {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-top: 48px;
+}
+.products > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  background: var(--ice);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  align-items: center;
+}
+.products img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+.products h3 {
+  font-size: clamp(32px, 4vw, 56px);
+}
+.products p {
+  margin-top: 12px;
+}
+.products ul {
+  margin: 14px 0;
+  list-style: disc;
+  padding-left: 20px;
+}
+.products .price {
+  font-weight: 800;
+}
+.products a {
+  margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .stops {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 40px;
+    gap: 36px;
+  }
+  .how {
+    padding-bottom: 110px;
+  }
+  .products > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .door {
+    min-height: 0;
+    padding: 56px var(--gutter);
+  }
+  .door:hover,
+  .door:focus-visible {
+    min-height: 0;
+    padding-block: 68px;
+  }
+  .door:first-child {
+    padding-top: 120px;
+  }
+  .doorLink {
+    display: block;
+    margin: 10px 0 0;
+  }
+  .lastActions {
+    margin-top: 100px;
+  }
+  .answers summary {
+    min-height: 76px;
+    padding: 14px 20px;
+  }
+  .answers p {
+    padding: 0 20px 22px;
+  }
+  .machine {
+    width: 168%;
+    max-width: none;
+    margin-inline: 0;
+  }
+}

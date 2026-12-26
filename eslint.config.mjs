@@ -12,7 +12,15 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The 3D track comes from the design kit and is used as it is.
+    "src/lib/track.js",
   ]),
+  {
+    rules: {
+      // Every link is a plain <a> on purpose: each page loads fresh, so the rail and the ride start clean.
+      "@next/next/no-html-link-for-pages": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

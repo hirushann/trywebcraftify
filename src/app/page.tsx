@@ -1,69 +1,89 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Builder from "@/components/Builder";
+import styles from "@/components/Home.module.css";
+import LastScreen from "@/components/LastScreen";
+import ProductList from "@/components/ProductList";
+import Proof from "@/components/Proof";
+import Ride from "@/components/Ride";
+import WorkList from "@/components/WorkList";
+import { products } from "@/data/products";
+import { home, site } from "@/data/site";
+import { work } from "@/data/work";
+import { pageMeta } from "@/lib/meta";
+
+export const metadata = pageMeta("/", "WebCraftify | We build what your business runs on", site.description);
+
+const DOOR: Record<string, string> = { peach: "#ffd9bd", honey: "#ffe9a8", blue: "#9db9ff" };
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+    <>
+      <Ride />
+      <Builder />
+
+      <section className={styles.doors} data-bg="#ffd9bd" data-rail="right" aria-label="Three doors: who we work for">
+        {home.doors.map((d) => (
+          <a key={d.href} href={d.href} className={`${styles.door} ${d.colour}`} data-bg={DOOR[d.colour]}>
+            <span className={styles.doorTitle}>{d.title}</span>
+            <span className={styles.doorText}>
+              {d.text} <span className={styles.doorLink}>{d.link}</span>
+            </span>
           </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        ))}
+      </section>
+
+      <section className={`section navy ${styles.how}`} data-bg="#1e356a" data-tone="dark" data-rail="stops">
+        <div className="wrap">
+          <h2 className="sectionTitle">{home.how.title}</h2>
+          <ol className={styles.stops} data-stops>
+            {home.how.stops.map((s) => (
+              <li key={s.name} data-stop>
+                <h3>{s.name}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <Proof />
+
+      <section className={`section peach ${styles.which}`} data-bg="#ffd9bd" data-rail="right">
+        <div className="wrap">
+          <h2 className="sectionTitle">{home.which.title}</h2>
+          <div className={styles.answers}>
+            {home.which.answers.map((a) => (
+              <details key={a.name} name="which">
+                <summary>{a.name}</summary>
+                <p>
+                  <strong>{a.name}</strong> {a.text}{" "}
+                  <a href={a.href} className="textLink">
+                    More about it
+                  </a>
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {products.length > 0 && (
+        <section className="section white" data-bg="#ffffff" data-rail="left">
+          <div className="wrap">
+            <h2 className="sectionTitle">Products</h2>
+            <ProductList />
+          </div>
+        </section>
+      )}
+      {work.length > 0 && (
+        <section className="section honey" data-bg="#ffe9a8" data-rail="right">
+          <div className="wrap">
+            <h2 className="sectionTitle">Work</h2>
+            <WorkList projects={work} />
+          </div>
+        </section>
+      )}
+
+      <LastScreen />
+    </>
   );
 }

@@ -1,0 +1,180 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 32px;
+  margin-top: 48px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 16px 16px 24px;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  transition: transform 0.35s var(--land);
+}
+.card:hover {
+  transform: translateY(-6px);
+}
+.card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.bar {
+  display: inline-flex;
+  gap: 6px;
+}
+.bar i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.bar i:nth-child(2) {
+  background: var(--sun);
+}
+.bar i:nth-child(3) {
+  background: var(--green);
+}
+.name {
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.meta {
+  font-size: 17px;
+}
+
+.window {
+  width: min(960px, calc(100% - 24px));
+  height: min(86svh, 900px);
+  max-height: none;
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: var(--navy);
+  background: var(--white);
+}
+.window::backdrop {
+  background: rgb(30 53 106 / 0.72);
+}
+.window[open] {
+  display: flex;
+  flex-direction: column;
+  animation: openWindow 0.45s var(--land);
+}
+@keyframes openWindow {
+  from {
+    transform: translateY(60px) scale(0.92);
+  }
+}
+.chrome {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px 10px 20px;
+  background: var(--navy);
+  color: var(--white);
+}
+.address {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chrome button {
+  min-height: 44px;
+  padding-inline: 18px;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 16px;
+}
+.chrome button:focus-visible {
+  outline-color: var(--white);
+}
+.body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  padding: clamp(24px, 5vw, 64px) clamp(20px, 6vw, 80px) clamp(24px, 5vw, 64px) clamp(36px, 6vw, 80px);
+}
+.body > * {
+  flex: none;
+}
+.body[data-colour="ice"],
+.card[data-colour="ice"] {
+  background: var(--ice);
+}
+.body[data-colour="peach"],
+.card[data-colour="peach"] {
+  background: var(--peach);
+}
+.body[data-colour="honey"],
+.card[data-colour="honey"] {
+  background: var(--honey);
+}
+.body[data-colour="mint"],
+.card[data-colour="mint"] {
+  background: var(--mint);
+}
+.body[data-colour="blue"],
+.card[data-colour="blue"] {
+  background: var(--blue);
+}
+.body h2 {
+  font-size: clamp(36px, 6vw, 80px);
+  overflow-wrap: anywhere;
+}
+.body header p {
+  margin-top: 14px;
+  font-weight: 700;
+}
+.body h3 {
+  font-size: clamp(28px, 3vw, 40px);
+  margin-bottom: 10px;
+}
+.body img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.bead {
+  --p: 0;
+  position: absolute;
+  left: 10px;
+  top: calc(78px + (100% - 118px) * var(--p));
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(var(--orange) 38%, #fff 38% 62%, var(--orange) 62%);
+  z-index: 2;
+}
