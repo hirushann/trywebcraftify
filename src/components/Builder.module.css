@@ -1,347 +1,231 @@
-.build:focus {
-  outline: none;
+.plan {
+  position: relative;
 }
-.layout {
+.old {
+  position: absolute;
+  top: 0;
+}
+.plan :global(.lead) {
+  color: #cdd9ee;
+}
+.grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  grid-template-areas:
-    "q1 tray"
-    "q2 tray"
-    "list send";
-  gap: 44px clamp(28px, 4vw, 64px);
-  margin-top: 56px;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(32px, 5vw, 80px);
+  margin-top: 48px;
   align-items: start;
 }
-.choose {
-  display: contents;
-}
-.q1 {
-  grid-area: q1;
-}
-.q2 {
-  grid-area: q2;
-}
-/* the column is as tall as the questions; the board inside it stays in view */
-.tray {
-  grid-area: tray;
-  align-self: stretch;
-}
-.board {
-  position: sticky;
-  top: 24px;
-}
-.list {
-  grid-area: list;
-}
-.send {
-  grid-area: send;
-}
-
-fieldset.q1,
-fieldset.q2 {
+.grid fieldset {
   border: 0;
+  padding: 0;
+  margin: 0 0 38px;
   min-width: 0;
 }
-.layout legend {
-  font-size: clamp(30px, 3vw, 44px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  margin-bottom: 18px;
-}
-.hint {
-  margin: -8px 0 14px;
-  font-size: 17px;
-}
-
-/* the inputs stay real and focusable, drawn over by their labels */
-.pill,
-.loose {
-  position: relative;
-  display: inline-flex;
-  cursor: pointer;
-}
-.pill input,
-.loose input {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
+.grid fieldset.last {
   margin: 0;
-  cursor: pointer;
 }
-.pill span,
-.loose span {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 48px;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.2;
-  pointer-events: none;
+.grid legend {
+  font: 700 24px/1.3 var(--display);
+  letter-spacing: -0.005em;
+  color: #fff;
+  padding: 0;
+  margin-bottom: 16px;
 }
-.pills {
-  display: flex;
-  flex-wrap: wrap;
+.grid legend small {
+  font: 400 16px var(--text);
+  letter-spacing: 0;
+  color: #cdd9ee;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+.opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
-.pill span {
-  padding: 8px 20px;
-  border-radius: 999px;
-  border: 2px solid var(--navy);
-}
-.pill input:checked + span {
-  background: var(--navy);
-  color: var(--white);
-  animation: squash 0.45s var(--land);
-}
-
-/* loose track pieces: a hole on one end, a peg on the other */
-.pieces {
+.opts label {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 22px;
-  padding-right: 10px;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 16px;
+  border: 1px solid #5670a8;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #fff;
+  line-height: 1.3;
+  font-size: 17px;
 }
-.loose span {
-  padding: 9px 20px 9px 30px;
-  background: var(--ice);
-  border-radius: 14px;
-  box-shadow: 0 5px 0 rgb(30 53 106 / 0.22);
-  transition: transform 0.35s var(--land);
+.opts label:hover {
+  background: #294381;
 }
-.loose span::before,
-.loose span::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 16px;
-  height: 16px;
-  margin-top: -8px;
-  border-radius: 50%;
+.opts label:has(:checked) {
+  background: #fff;
+  color: var(--navy);
+  border-color: #fff;
+  font-weight: 600;
 }
-.loose span::before {
-  left: 7px;
-  background: var(--white);
-}
-.loose span::after {
-  right: -10px;
-  background: var(--ice);
-}
-.loose:hover input:not(:disabled) + span {
-  transform: rotate(-1deg) translateY(-2px);
-}
-.loose input:checked + span {
-  background: var(--navy);
-  color: var(--white);
-  transform: translateX(6px);
-}
-.loose input:checked + span::after {
-  background: var(--navy);
-}
-.loose input:disabled {
+.opts label:has(:disabled) {
+  opacity: 0.6;
   cursor: default;
+  background: none;
 }
-.loose input:disabled + span {
-  opacity: 0.45;
-  box-shadow: none;
-}
-.pill input:focus-visible + span,
-.loose input:focus-visible + span {
-  outline: 3px solid var(--navy);
+.opts label:has(:focus-visible) {
+  outline: 3px solid #ffb48a;
   outline-offset: 3px;
 }
-
-/* ---------- the table ---------- */
-
-.board {
-  background: var(--ice);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 12px;
-}
-.table {
-  width: 100%;
-  height: auto;
-}
-.slot {
-  transition: transform 0.55s var(--land);
-}
-.piece {
-  animation: drop 0.6s cubic-bezier(0.4, 0, 0.4, 1) both;
-}
-@keyframes drop {
-  0% {
-    transform: translateY(-190px);
-  }
-  62% {
-    transform: translateY(0) scale(1.05, 0.93);
-  }
-  82% {
-    transform: translateY(-6px) scale(0.99, 1.02);
-  }
-  100% {
-    transform: none;
-  }
-}
-.pieceName {
-  fill: var(--navy);
-  font-size: 27px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-.empty {
-  position: absolute;
-  left: 12%;
-  right: 12%;
-  top: 14%;
-  text-align: center;
-  font-weight: 700;
-  margin-inline: auto;
-}
-
-/* ---------- the list ---------- */
-
-.list h3 {
-  font-size: clamp(30px, 3vw, 44px);
-  margin-bottom: 20px;
-}
-.list li {
-  display: flex;
-  gap: 16px;
-  padding-bottom: 22px;
-  position: relative;
-  animation: add 0.5s var(--land) both;
-}
-@keyframes add {
-  from {
-    transform: translateX(-36px);
-  }
-}
-/* a rail joins one step to the next */
-.list li:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  left: 15px;
-  top: 40px;
-  bottom: 4px;
-  width: 8px;
-  border-inline: 3px solid var(--navy);
-}
-.number {
+.opts input {
+  accent-color: var(--orange-dark);
+  width: 20px;
+  height: 20px;
   flex: none;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--navy);
-  color: var(--white);
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  font-size: 18px;
+  margin: 0;
 }
-.list h4 {
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.35;
+.opts input:focus-visible {
+  outline: 0;
 }
-.list .why {
+
+/* the paper */
+.paper {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 4px;
+  padding: 36px 36px 32px;
+  box-shadow: 0 30px 60px -30px #000;
+}
+.plan .paper :focus-visible {
+  outline-color: var(--orange);
+}
+.plan .paper h3 {
+  font-size: 28px;
+  color: var(--navy);
+}
+.for {
+  border-bottom: 2px solid var(--navy);
+  padding-bottom: 14px;
   margin-top: 4px;
+  color: var(--body);
   font-size: 16px;
 }
-
-/* ---------- send ---------- */
-
-.send {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  background: var(--honey);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: clamp(22px, 3vw, 36px);
+.paper ol {
+  counter-reset: n;
+  min-height: 150px;
 }
-.field {
-  display: flex;
-  flex-direction: column;
+.paper li {
+  counter-increment: n;
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.paper li::before {
+  content: counter(n);
+  font: 700 20px/1.3 var(--display);
+  color: var(--orange-dark);
+}
+.paper li b {
+  font: 700 19px/1.3 var(--display);
+  color: var(--navy);
+  display: block;
+}
+.empty {
+  padding: 22px 0;
+  min-height: 150px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 22px;
+}
+.fields label:last-child {
+  grid-column: 1 / -1;
+}
+.fields label {
+  display: grid;
   gap: 4px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
 }
-.field input {
-  min-height: 52px;
-  padding: 10px 18px;
-  border: 2px solid var(--navy);
-  border-radius: 16px;
-  background: var(--white);
-  font-weight: 500;
-  min-width: 0;
+.fields small {
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--body);
+}
+.fields input {
   width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid #8f9db8;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 16px;
 }
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 6px;
+.send {
+  margin-top: 10px;
+}
+.paper :global(.btn) {
+  width: 100%;
+  margin-top: 12px;
+}
+/* without scripts only the plain email button of the form works */
+:global(html:not(.js)) .send {
+  display: none;
 }
 .note {
-  font-weight: 700;
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #8a3606;
 }
 .note:empty {
-  margin-top: -18px;
+  display: none;
+}
+.noscript {
+  margin-top: 18px;
+  padding: 12px 16px;
+  border: 1px solid #5670a8;
+  border-radius: 6px;
+  color: #fff;
 }
 .fallback {
   width: 100%;
-  padding: 14px;
-  border: 2px solid var(--navy);
-  border-radius: 16px;
-  background: var(--white);
-  font-size: 16px;
-}
-.noscript {
-  margin-top: 20px;
-  font-weight: 700;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid #8f9db8;
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 1.45;
 }
 
-/* without script there is no picture to draw and no button that could copy */
-:global(html:not(.js)) .board,
-:global(html:not(.js)) .list,
-:global(html:not(.js)) .buttons {
-  display: none;
+/* the paper stays in view beside the questions, when the screen is high enough to show all of it */
+@media (min-width: 1081px) and (min-height: 860px) {
+  .paper {
+    position: sticky;
+    top: 104px;
+  }
 }
-
-@media (max-width: 900px) {
-  .layout {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    margin-top: 36px;
+@media (max-width: 1080px) {
+  .grid {
+    grid-template-columns: 1fr;
   }
-  .choose {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
+}
+@media (max-width: 760px) {
+  .opts {
+    grid-template-columns: 1fr;
   }
-  /* on a phone the board sticks while you go through the second question */
-  .tray {
-    display: contents;
+  .paper {
+    padding: 26px 22px;
   }
-  .board {
-    top: 8px;
-    z-index: 3;
-    padding: 4px;
+  .fields {
+    grid-template-columns: 1fr;
   }
-  .table {
-    height: clamp(170px, 27svh, 260px);
-    margin-inline: auto;
-  }
-  .empty {
-    top: 10%;
-    left: 8%;
-    right: 8%;
-    font-size: 16px;
-  }
-  .pieces {
-    gap: 12px 20px;
+  .grid legend small {
+    display: block;
+    margin: 4px 0 0;
+    white-space: normal;
   }
 }

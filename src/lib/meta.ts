@@ -16,7 +16,7 @@ export function pageMeta(path: string, title: string, description: string, optio
       url: `${site.url}${path}`,
       siteName: site.name,
       type: "website",
-      images: [{ url: "/wc/og.jpg", width: 1200, height: 630, alt: "The WebCraftify track: one ball rides through a website, a shop, a wheel and rising bars." }],
+      images: [{ url: "/wc/og.jpg", width: 1200, height: 630, alt: "WebCraftify: we build what your business runs on. A small business system stands in front of the skyline of Colombo." }],
     },
     twitter: { card: "summary_large_image", title: full, description, images: ["/wc/og.jpg"] },
   };

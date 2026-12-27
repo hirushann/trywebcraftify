@@ -1,14 +1,10 @@
 // Lighter copies of the pictures, so a phone does not download the size a large screen needs.
-// The files sit next to the originals in public/wc: name-960.webp, name-1400.webp, and so on.
+// The files sit in public/wc: colombo-960.webp, colombo-1600.webp, logo-340.webp, and so on. See scripts/images.mjs.
 
-const set = (src: string, widths: number[], full: number) =>
-  [...widths.map((w) => `${src.replace(/\.webp$/, `-${w}.webp`)} ${w}w`), `${src} ${full}w`].join(", ");
-
-/** The stills of the ride: 960, 1400 and the full 1920 wide. */
-export const stillSet = (src: string) => set(src, [960, 1400], 1920);
+/** A photo: 960, 1600 and 2400 wide. `name` is "colombo" or "warehouse". */
+export const photoSet = (name: "colombo" | "warehouse") => [960, 1600, 2400].map((w) => `/wc/${name}-${w}.webp ${w}w`).join(", ");
+export const photoSrc = (name: "colombo" | "warehouse", width: 960 | 1600 | 2400 = 1600) => `/wc/${name}-${width}.webp`;
 
 /** The logo: 340, 520 and the full 862 wide. */
-export const logoSet = (src: string) => set(src, [340, 520], 862);
-
-/** How wide the opening picture of the ride stands on the screen: it follows the height. */
-export const posterSizes = "(max-aspect-ratio: 4/5) 91vh, (max-aspect-ratio: 13/10) 137vh, 178vh";
+export const logoSet = (src: string) =>
+  [...[340, 520].map((w) => `${src.replace(/\.webp$/, `-${w}.webp`)} ${w}w`), `${src} 862w`].join(", ");

@@ -1,22 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Rethink_Sans } from "next/font/google";
+import { Red_Hat_Display, Red_Hat_Text } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
-import Rails from "@/components/Rails";
-import SmoothScroll from "@/components/SmoothScroll";
 import { products } from "@/data/products";
 import { contact, LIVE, site } from "@/data/site";
 import { work } from "@/data/work";
 import { organizationId } from "@/lib/meta";
 import "./globals.css";
 
-const font = Rethink_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font",
-  display: "swap",
-});
+// Headings, names and big figures.
+const display = Red_Hat_Display({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-display", display: "swap" });
+// All other text.
+const text = Red_Hat_Text({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-text", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -25,10 +21,10 @@ export const metadata: Metadata = {
   robots: LIVE ? { index: true, follow: true } : { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#c4d6ff" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
-// Before the first paint: say that scripts run, so the ride can take its full height without a jump.
-const boot = `document.documentElement.classList.add("js");if(!window.WebGL2RenderingContext)document.documentElement.classList.add("nogl")`;
+// Before the first paint: say that scripts run. Without them every service stands open and the plan has a plain send button.
+const boot = `document.documentElement.classList.add("js")`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const organization = {
@@ -48,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   };
 
   return (
-    <html lang="en" className={font.variable} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>
@@ -59,10 +55,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header hasProducts={products.length > 0} hasWork={work.length > 0} />
         <main id="main">
           {children}
-          <Rails />
         </main>
         <Footer />
-        <SmoothScroll />
         <JsonLd data={organization} />
       </body>
     </html>

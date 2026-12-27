@@ -132,7 +132,7 @@ PATH=PASTE-THE-LINE-HERE
 
 ### 11. Check the site
 
-Open `https://your-domain.com`. Try Home, one service page, and an address that does not exist (it should say "Wrong track.").
+Open `https://your-domain.com`. Try Home, one service page, and an address that does not exist (it should say "Page not found").
 
 ### Later: put a change online
 

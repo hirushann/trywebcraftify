@@ -1,7 +1,9 @@
-import styles from "@/components/Page.module.css";
-import WorkList from "@/components/WorkList";
-import { work } from "@/data/work";
 import JsonLd from "@/components/JsonLd";
+import styles from "@/components/Page.module.css";
+import PlanBand from "@/components/PlanBand";
+import WorkList from "@/components/WorkList";
+import { emptyWork } from "@/data/site";
+import { work } from "@/data/work";
 import { crumbs, pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta("/work/", "Work", "Projects built by WebCraftify: the problem, what we built and what came of it.", { index: work.length > 0 });
@@ -9,28 +11,20 @@ export const metadata = pageMeta("/work/", "Work", "Projects built by WebCraftif
 export default function WorkPage() {
   return (
     <>
-      <section className={`section honey ${styles.top}`} data-bg="#ffe9a8" data-rail="left">
+      <section className={styles.top}>
         <div className="wrap">
+          <h1>Work</h1>
           {work.length ? (
             <>
-              <h1 className={styles.title}>Work</h1>
-              <p className="lead">Open a project and roll through it.</p>
+              <p className="lead">Open a project to read what the problem was and what we built.</p>
               <WorkList projects={work} />
             </>
           ) : (
-            <h1 className={styles.title}>Our projects will roll in here.</h1>
+            <p className="lead">{emptyWork}</p>
           )}
         </div>
       </section>
-      <section className={`section ice ${styles.end}`} data-bg="#c4d6ff" data-rail="drop">
-        <div className="wrap">
-          <div className={styles.endButton}>
-            <a href="/#build" className="btn" data-rail-target>
-              Build your track
-            </a>
-          </div>
-        </div>
-      </section>
+      <PlanBand title="Have a project of your own?" text="Answer two questions and see what we would build first." />
       <JsonLd data={crumbs("/work/", "Work")} />
     </>
   );

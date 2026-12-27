@@ -10,7 +10,6 @@ export type Project = {
   problem: string;
   built: string;
   result: string | null;
-  colour: "ice" | "peach" | "honey" | "mint" | "blue";
   pictures: { src: string; alt: string; width: number; height: number }[];
   /** Live address of the project, or null. */
   link: string | null;
@@ -30,12 +29,11 @@ const dummies: Project[] =
           client: "Dummy client",
           kind: "ERP",
           problem: "Test text. The counter, the store room and the books each had their own numbers, and nobody knew which one to trust at the end of the day.",
-          built: "Test text. One system with a sales lane, a stock lane and a finance lane, with roles for counter staff and the owner.",
+          built: "Test text. One system for sales, stock and finance, with roles for counter staff and the owner.",
           result: "Test text. One set of numbers.",
-          colour: "blue",
           pictures: [
-            { src: "/wc/still-erp.webp", alt: "Test picture: five balls on one beam.", width: 1920, height: 1080 },
-            { src: "/wc/still-reports.webp", alt: "Test picture: rising bars.", width: 1920, height: 1080 },
+            { src: "/wc/warehouse-1600.webp", alt: "Test picture: shelves in a warehouse.", width: 1600, height: 1065 },
+            { src: "/wc/colombo-1600.webp", alt: "Test picture: a skyline.", width: 1600, height: 1000 },
           ],
           link: "https://example.com",
         },
@@ -48,8 +46,7 @@ const dummies: Project[] =
           problem: "Test text. Orders arrived in messages and were copied by hand.",
           built: "Test text. A Shopify store with its own theme, product import, payments and delivery.",
           result: null,
-          colour: "peach",
-          pictures: [{ src: "/wc/still-shop.webp", alt: "Test picture: a shop with an awning.", width: 1920, height: 1080 }],
+          pictures: [{ src: "/wc/colombo-1600.webp", alt: "Test picture: a skyline.", width: 1600, height: 1000 }],
           link: null,
         },
       ]

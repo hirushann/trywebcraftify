@@ -30,8 +30,8 @@ export const contact: Contact = {
 
 As soon as `email` or `whatsapp` has a value:
 
-- "Copy my plan" becomes "Send by email" and "Send on WhatsApp".
-- The orange reminder strip goes away.
+- "Copy my plan" in Get your plan becomes "Send by email" and "Send on WhatsApp".
+- The buttons "WhatsApp us" and "Email us" appear on Home, in the menu and on the service pages.
 
 ## 2. A product
 
@@ -53,7 +53,7 @@ export const products: Product[] = [
 
 `width` and `height` are the real size of the picture in pixels.
 
-When the list has something in it, "Products" appears in the menu, in the footer and on Home.
+When the list has something in it, "Products" appears in the menu, in the footer and on Home (after "Who we work with").
 
 ## 3. A project
 
@@ -69,14 +69,13 @@ const projects: Project[] = [
     problem: "Orders came in by message and were written down by hand.",
     built: "A Shopify store with delivery and payments.",
     result: null, // only write a result you can prove
-    colour: "peach", // ice, peach, honey, mint or blue
     pictures: [{ src: "/wc/example-shop.webp", alt: "The front page of the store.", width: 1600, height: 900 }],
     link: "https://example.com",
   },
 ];
 ```
 
-When the list has something in it, "Work" appears in the menu, in the footer and on Home.
+When the list has something in it, "Work" appears in the menu, in the footer and on Home (after "Who we work with").
 
 The two entries marked `dummy: true` are for testing. They show on your computer with `npm run dev` and are never part of the built site. You can delete them.
 
@@ -84,9 +83,13 @@ The two entries marked `dummy: true` are for testing. They show on your computer
 
 | What | File |
 |---|---|
-| Home page, the seven stations of the ride | `src/data/site.ts` |
+| Home page: opening, who we work with, how we work, which one do I need | `src/data/site.ts` |
 | The service pages (including Social media and Agencies) | `src/data/services.ts` |
-| The questions and advice of Build your track | `src/data/track.ts` |
+| The questions and advice of Get your plan | `src/data/plan.ts` |
+| The working demo "One order, every department": items, prices, stock | the top of `src/components/OrderDemo.tsx` |
+| The six example screens | `src/components/ServiceScreen.tsx` |
+
+Everything in the demo and on the example screens is example data. Keep the words "example" on them, and do not put a real client there.
 
 ## 5. Putting it online
 
@@ -112,10 +115,20 @@ The site is open for search engines: `LIVE = true` in `src/data/site.ts`. Every 
 
 ## 7. Pictures
 
-The stills and the logo in `public/wc` have lighter copies for phones (`still-shop-960.webp`, `logo-340.webp` and so on). When you replace a still or the logo, keep the same file name and size, then run:
+The site has two photos: the skyline of Colombo (opening of Home) and a warehouse (Home, Agencies and the example website). Both are free photos from Unsplash. They do not show our office, our team or a client, so never write that they do.
+
+The originals are in `scripts/photos/` (`colombo.jpg` and `warehouse.jpg`, 2400 px wide). The site uses lighter copies in `public/wc/`: `colombo-960.webp`, `colombo-1600.webp`, `colombo-2400.webp`, and the same for `warehouse`. The logo has lighter copies too (`logo-340.webp` and so on).
+
+When you replace a photo or the logo, keep the same file name, then run:
 
 ```bash
 npm run images
 ```
 
 It makes the lighter copies again. Then build and put the site online.
+
+`public/wc/og.jpg` is the picture that shows when somebody shares a link (1200 x 630). The page icon is `src/app/icon.svg`.
+
+## 8. The look
+
+Colours, fonts and shared styles are at the top of `src/app/globals.css`. Orange is for main buttons, the open service and small marks only.

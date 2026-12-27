@@ -1,5 +1,5 @@
 import { products } from "@/data/products";
-import styles from "./Home.module.css";
+import styles from "./Products.module.css";
 
 export default function ProductList() {
   return (
@@ -20,7 +20,7 @@ export default function ProductList() {
               ))}
             </ul>
             {p.price && <p className={styles.price}>{p.price}</p>}
-            <a href={p.link} className="btn btnNavy">
+            <a href={p.link} className="btn line">
               See {p.name}
             </a>
           </div>

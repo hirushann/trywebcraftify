@@ -1,5 +1,6 @@
 // The service pages. One entry per page.
-import type { PartId } from "./track";
+/** The example screens, one per service. */
+export type ScreenKind = "software" | "erp" | "websites" | "shopify" | "marketing" | "social";
 
 export type Service = {
   slug: "software" | "erp" | "websites" | "shopify" | "marketing" | "social-media" | "agencies";
@@ -7,10 +8,8 @@ export type Service = {
   word: string;
   /** The full name of the service, shown above the question and used by search engines. */
   name: string;
-  /** Page colour, a token from globals.css. */
-  colour: "honey" | "blue" | "ice" | "peach" | "mint" | "navy";
-  still: string;
-  stillAlt: string;
+  /** The example screen beside the opening. Agencies has a photo there, so null. */
+  screen: ScreenKind | null;
   question: string;
   intro: string;
   makesTitle: string;
@@ -24,12 +23,10 @@ export type Service = {
     title: string;
     parts: { title: string; text: string[]; link?: { text: string; href: string; label: string } }[];
   };
-  /** The part of the track that is highlighted. */
-  part: PartId | null;
-  trackTitle: string;
-  trackText: string;
+  /** How this service fits with the others. */
+  fitsWith: string;
   answers: { q: string; a: string }[];
-  /** The problem that is already ticked in Build your track. */
+  /** The problem that is already ticked in Get your plan. */
   pick: string;
   meta: { title: string; description: string };
 };
@@ -39,9 +36,7 @@ export const services: Service[] = [
     slug: "software",
     word: "Software",
     name: "Custom software",
-    colour: "honey",
-    still: "/wc/still-software.webp",
-    stillAlt: "A tall orange wheel lifts the ball to a higher rail.",
+    screen: "software",
     question: "We do this by hand every day. Can't a system do it?",
     intro:
       "Usually, yes. If the same work comes back every day and follows rules, software can carry it. We build it around the way you already work, with Next.js and Laravel.",
@@ -86,10 +81,8 @@ export const services: Service[] = [
         },
       ],
     },
-    part: "wheel",
-    trackTitle: "The wheel does the lifting",
-    trackText:
-      "Orders come in from your website or your shop. The software carries them up to your records, so nobody carries them by hand.",
+    fitsWith:
+      "Orders come in from your website or your shop. The software carries them into your records, so nobody types them over.",
     answers: [
       { q: "Do we have to wait until it is all finished?", a: "No. You see something working early, and we build on from there." },
       { q: "Who owns the data?", a: "You own your data." },
@@ -106,12 +99,10 @@ export const services: Service[] = [
     slug: "erp",
     word: "ERP",
     name: "ERP systems",
-    colour: "blue",
-    still: "/wc/still-erp.webp",
-    stillAlt: "Five coloured balls roll side by side, held together by one orange beam.",
+    screen: "erp",
     question: "Why do sales, stock and finance never agree?",
     intro:
-      "Because each one is written down in a different place, by a different person, at a different time. An ERP system puts them on one beam, so they move together.",
+      "Because each one is written down in a different place, by a different person, at a different time. An ERP system gives them one set of records, so they always agree.",
     makesTitle: "What is in the system",
     makes: [
       "Sales",
@@ -156,12 +147,10 @@ export const services: Service[] = [
         },
       ],
     },
-    part: "beam",
-    trackTitle: "The beam keeps everyone level",
-    trackText:
+    fitsWith:
       "A sale made at the counter or online lowers the stock and shows up in finance. Reports are built on the same records.",
     answers: [
-      { q: "Do we have to change everything at once?", a: "No. Start with one lane, add the next when it runs." },
+      { q: "Do we have to change everything at once?", a: "No. Start with one department, add the next when it runs." },
       { q: "Can everyone see everything?", a: "No. Roles and permissions decide who sees and changes what." },
       { q: "Who changed this figure?", a: "The history of changes shows it." },
     ],
@@ -176,9 +165,7 @@ export const services: Service[] = [
     slug: "websites",
     word: "Websites",
     name: "Websites",
-    colour: "ice",
-    still: "/wc/still-site.webp",
-    stillAlt: "The ball rolls through a round door in a large browser window.",
+    screen: "websites",
     question: "Our website looks like everybody else's.",
     intro:
       "That happens when a site starts as a template. We start with your business and draw it from zero, then build it in Next.js or WordPress.",
@@ -224,10 +211,8 @@ export const services: Service[] = [
         },
       ],
     },
-    part: "window",
-    trackTitle: "The door to everything else",
-    trackText:
-      "Marketing brings people to the window. From there they go on to your shop, or their request lands in your system.",
+    fitsWith:
+      "Marketing brings people to your website. From there they go on to your shop, or their request lands in your system.",
     answers: [
       { q: "WordPress or Next.js?", a: "WordPress when there is a lot of content you want to edit yourself. Next.js when speed and design matter most." },
       { q: "Can we change the text ourselves?", a: "Yes. The site is made to be easy to edit." },
@@ -244,9 +229,7 @@ export const services: Service[] = [
     slug: "shopify",
     word: "Shopify",
     name: "Shopify stores",
-    colour: "peach",
-    still: "/wc/still-shop.webp",
-    stillAlt: "The ball passes a small shop with a striped awning and stacked parcels.",
+    screen: "shopify",
     question: "People look, but they don't buy.",
     intro:
       "Often something is in the way: a slow page, an unclear price, a long checkout. We build and redesign Shopify stores, and we clear the path from product to payment.",
@@ -292,9 +275,7 @@ export const services: Service[] = [
         },
       ],
     },
-    part: "awning",
-    trackTitle: "The counter of the whole track",
-    trackText:
+    fitsWith:
       "Visitors come in through your website and your marketing. Their orders go on to stock, finance and reports.",
     answers: [
       { q: "We already have a store.", a: "Then we can redesign it. You do not have to start again." },
@@ -312,9 +293,7 @@ export const services: Service[] = [
     slug: "marketing",
     word: "Marketing",
     name: "Marketing",
-    colour: "ice",
-    still: "/wc/still-found.webp",
-    stillAlt: "An orange ball rolls round a large white bowl at the start of the track.",
+    screen: "marketing",
     question: "The site is good, but nobody comes.",
     intro:
       "A good site still needs a way in. That is what marketing is for: we work on search (SEO), ads and social media, and we tell you every month what it did.",
@@ -358,10 +337,8 @@ export const services: Service[] = [
         },
       ],
     },
-    part: "bowl",
-    trackTitle: "The bowl at the top",
-    trackText:
-      "Marketing catches people and drops them onto your website. Customers who come back go round again.",
+    fitsWith:
+      "Marketing brings people to your website and your shop. Reports show what came of it.",
     answers: [
       { q: "Will you get us to the top of Google?", a: "We make no promises about rankings. Nobody controls them." },
       { q: "How do we know what it does?", a: "You get a monthly report in plain language." },
@@ -378,9 +355,7 @@ export const services: Service[] = [
     slug: "social-media",
     word: "Social media",
     name: "Social media management",
-    colour: "mint",
-    still: "/wc/still-reports.webp",
-    stillAlt: "The ball jumps up a row of bars under the bowl, each bar higher than the last.",
+    screen: "social",
     question: "Our last post was months ago. Who has time?",
     intro:
       "You have a business to run, so posting keeps slipping. With social media management we take it over: we plan it with you, make the posts, publish them and tell you every month what happened.",
@@ -425,9 +400,7 @@ export const services: Service[] = [
         },
       ],
     },
-    part: "bowl",
-    trackTitle: "It helps fill the bowl",
-    trackText:
+    fitsWith:
       "Posts bring people to your website and your shop. It works on its own, or together with SEO and ads.",
     answers: [
       { q: "Will we get more followers?", a: "We make no promises about numbers. Nobody controls them." },
@@ -445,9 +418,7 @@ export const services: Service[] = [
     slug: "agencies",
     word: "Agencies",
     name: "For agencies",
-    colour: "navy",
-    still: "/wc/still-all.webp",
-    stillAlt: "The whole machine: bowl, website, shop, wheel, lanes and bars, with many balls rolling.",
+    screen: null,
     question: "We sold it. Now who builds it?",
     intro:
       "We do, under your name. You keep the client and the relationship. We are the development team behind your agency: the hands that build software, websites and stores.",
@@ -491,10 +462,8 @@ export const services: Service[] = [
         },
       ],
     },
-    part: null,
-    trackTitle: "Take one part, or the whole track",
-    trackText:
-      "Hand us the part your team does not do: a store, a site, a system. It fits onto the rest of your project.",
+    fitsWith:
+      "Hand us the part your team does not do: a store, a site, a system. It joins the rest of your project.",
     answers: [
       { q: "Will our client know about you?", a: "We work under your name." },
       { q: "Who do we talk to?", a: "Directly to the developers who build it." },
@@ -508,5 +477,8 @@ export const services: Service[] = [
     },
   },
 ];
+
+/** The title above "fitsWith" on every service page. */
+export const fitsWithTitle = "How it fits with the rest";
 
 export const service = (slug: Service["slug"]) => services.find((s) => s.slug === slug)!;

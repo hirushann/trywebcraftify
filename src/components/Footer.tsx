@@ -7,9 +7,8 @@ import { logoSet } from "@/lib/img";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
-  const links = [
-    { href: "/", label: "Home" },
-    ...services.map((s) => ({ href: `/${s.slug}/`, label: s.word })),
+  const company = [
+    { href: "/agencies/", label: "For agencies" },
     ...(products.length ? [{ href: "/products/", label: "Products" }] : []),
     ...(work.length ? [{ href: "/work/", label: "Work" }] : []),
     { href: "/contact/", label: "Contact" },
@@ -17,26 +16,39 @@ export default function Footer() {
   ];
   const reach = contactLinks();
   return (
-    <footer className={styles.footer} data-bg="#ffffff" id="pages">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/wc/logo.webp" srcSet={logoSet("/wc/logo.webp")} sizes="260px" alt="WebCraftify" width={260} height={59} loading="lazy" className={styles.logo} />
-      <nav aria-label="Footer">
-        <ul className={styles.links}>
-          {links.map((l) => (
-            <li key={l.href}>
-              <a href={l.href}>{l.label}</a>
-            </li>
+    <footer className={styles.foot} id="pages">
+      <div className={`wrap ${styles.grid}`}>
+        <div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/wc/logo-dark.webp" srcSet={logoSet("/wc/logo-dark.webp")} sizes="190px" alt="WebCraftify" width={862} height={197} loading="lazy" />
+          <p>{site.tagline}</p>
+          {reach.length > 0 && (
+            <ul className={styles.reach}>
+              {reach.map((c) => (
+                <li key={c.label}>{c.href ? <a href={c.href}>{c.value}</a> : c.value}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <nav aria-label="Services">
+          {services
+            .filter((s) => s.slug !== "agencies")
+            .map((s) => (
+              <a key={s.slug} href={`/${s.slug}/`}>
+                {s.name}
+              </a>
+            ))}
+        </nav>
+        <nav aria-label="Company">
+          <a href="/">Home</a>
+          {company.map((l) => (
+            <a key={l.href} href={l.href}>
+              {l.label}
+            </a>
           ))}
-        </ul>
-      </nav>
-      {reach.length > 0 && (
-        <ul className={styles.links}>
-          {reach.map((c) => (
-            <li key={c.label}>{c.href ? <a href={c.href}>{c.value}</a> : <span>{c.value}</span>}</li>
-          ))}
-        </ul>
-      )}
-      <p className={styles.copy}>{site.copyright}</p>
+        </nav>
+        <p className={styles.fine}>{site.copyright}</p>
+      </div>
     </footer>
   );
 }

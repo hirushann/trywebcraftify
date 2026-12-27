@@ -1,32 +1,47 @@
-.footer {
-  position: relative;
-  background: var(--white);
-  padding: 72px var(--gutter) 40px;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+.foot {
+  background: var(--deep);
+  color: #c4d0e6;
+  padding: 64px 0 36px;
+  font-size: 17px;
 }
-.logo {
-  width: 260px;
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+}
+.foot img {
+  width: 190px;
   height: auto;
+  margin-bottom: 18px;
 }
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 28px;
-}
-.links a,
-.links span {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 700;
+.foot a {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  padding: 5px 0;
   text-decoration: none;
+  color: #fff;
   overflow-wrap: anywhere;
 }
-.links a:hover {
+.foot a:hover {
   text-decoration: underline;
+  text-underline-offset: 4px;
 }
-.copy {
-  font-size: 16px;
+.foot :focus-visible {
+  outline-color: #ffb48a;
+}
+.reach {
+  margin-top: 14px;
+}
+.fine {
+  max-width: none;
+  grid-column: 1 / -1;
+  border-top: 1px solid #2f4680;
+  padding-top: 24px;
+  font-size: 15px;
+}
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
 }

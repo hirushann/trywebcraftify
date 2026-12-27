@@ -1,0 +1,261 @@
+.scr {
+  background: #fff;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.4;
+  padding: 26px 28px;
+  overflow: hidden;
+  min-width: 0;
+  text-align: left;
+}
+.scr p {
+  max-width: none;
+}
+.h {
+  font: 700 21px/1.2 var(--display);
+  color: var(--navy);
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
+}
+.h small {
+  font: 400 14px var(--text);
+  color: var(--body);
+  white-space: nowrap;
+}
+.scr table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.scr th {
+  font-weight: 500;
+  color: var(--body);
+  text-align: left;
+  font-size: 14px;
+  padding: 0 0 6px;
+}
+.scr td {
+  border-top: 1px solid var(--line);
+  padding: 13px 12px 13px 0;
+}
+.scr th:last-child,
+.scr td:last-child {
+  text-align: right;
+  padding-right: 0;
+}
+.cal {
+  display: grid;
+  grid-template-columns: 54px repeat(5, 1fr);
+  grid-auto-rows: 46px;
+  border-top: 1px solid var(--line);
+}
+.cal > * {
+  border-bottom: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  padding: 4px 7px;
+  font-size: 14px;
+  min-width: 0;
+}
+.cal .hour {
+  border-left: 0;
+  padding-left: 0;
+  color: var(--body);
+}
+.cal .day {
+  font-weight: 600;
+  color: var(--navy);
+}
+.cal .e {
+  background: #dbe6f8;
+  border-left: 3px solid var(--navy);
+  line-height: 1.3;
+}
+.cal .o {
+  background: #ffe2cf;
+  border-left: 3px solid var(--orange);
+  line-height: 1.3;
+}
+.yes {
+  color: var(--good);
+  font-weight: 600;
+}
+.no {
+  color: #68748c;
+}
+.site {
+  padding: 0;
+}
+.bar {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.bar b {
+  font: 700 17px var(--display);
+  color: var(--navy);
+  margin-right: auto;
+}
+.pic {
+  height: 232px;
+  display: flex;
+  align-items: flex-end;
+  padding: 24px;
+  position: relative;
+  background: #2a3550;
+}
+.pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+.pic::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(0deg, rgb(12 22 48 / 0.85), rgb(12 22 48 / 0.1));
+}
+.pic p {
+  position: relative;
+  z-index: 2;
+  font: 700 30px/1.12 var(--display);
+  color: #fff;
+  max-width: 13em;
+}
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 24px 22px;
+}
+.cols b {
+  display: block;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.pay {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 28px;
+}
+.fld {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 9px 13px;
+  margin-bottom: 10px;
+}
+.fld small {
+  display: block;
+  color: var(--body);
+  font-size: 14px;
+}
+.scr .payBtn {
+  width: 100%;
+  margin-top: 6px;
+  cursor: default;
+}
+.scr .payBtn:hover {
+  background: var(--orange);
+}
+.sum {
+  background: var(--mist);
+  margin: -26px -28px -26px 0;
+  padding: 26px 28px;
+}
+.sum p:not(.h) {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.sum .sumTotal {
+  border: 0;
+  font-weight: 700;
+}
+.chart {
+  width: 100%;
+  height: auto;
+  font-family: var(--text);
+}
+.note {
+  border-left: 3px solid var(--orange);
+  padding: 2px 0 2px 16px;
+  margin-top: 20px;
+  font-size: 16px;
+}
+.month {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.month div {
+  min-height: 86px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 14px;
+  line-height: 1.3;
+  min-width: 0;
+}
+.month b {
+  display: block;
+  color: var(--body);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.month .p {
+  background: #dbe6f8;
+  border-color: #b9c9e4;
+}
+.month .q {
+  background: #ffe2cf;
+  border-color: #f8c3a0;
+}
+
+/* the screen is measured by its own width, so it also fits a narrow column on a wide page */
+@container (max-width: 520px) {
+  .scr {
+    padding: 20px 18px;
+    font-size: 14px;
+  }
+  .scr.site {
+    padding: 0;
+  }
+  .cal {
+    grid-template-columns: 44px repeat(3, 1fr);
+  }
+  .cal .x {
+    display: none;
+  }
+  .cols,
+  .pay {
+    grid-template-columns: 1fr;
+  }
+  .cols {
+    gap: 12px;
+  }
+  .sum {
+    margin: 0 -18px -20px;
+    padding: 18px;
+  }
+  .month {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .scr td {
+    padding: 11px 8px 11px 0;
+  }
+}

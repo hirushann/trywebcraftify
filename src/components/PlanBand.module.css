@@ -1,0 +1,16 @@
+.band {
+  padding: clamp(64px, 7vw, 104px) 0;
+}
+.band h2 {
+  font-size: clamp(30px, 3.4vw, 46px);
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.row :global(.actions) {
+  margin-top: 0;
+}

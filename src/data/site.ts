@@ -49,138 +49,65 @@ export const pages = [
   "/privacy/",
 ];
 
-export type StationId = "found" | "site" | "shop" | "software" | "erp" | "reports" | "all";
-
-export type Station = {
-  id: StationId;
-  /** Short name for the rail at the bottom of the ride. */
-  short: string;
-  title: string;
-  text: string;
-  still: string;
-  alt: string;
-};
-
-export const stations: Station[] = [
-  {
-    id: "found",
-    short: "Found",
-    title: "We build what your business runs on.",
-    text: "Software, websites, shops and the marketing that fills them. One team, one track.",
-    still: "/wc/still-found.webp",
-    alt: "An orange ball rolls round a large white bowl at the start of the track.",
-  },
-  {
-    id: "site",
-    short: "Website",
-    title: "First, they find your door.",
-    text: "Fast websites in Next.js and WordPress, designed for you and not picked from a shelf.",
-    still: "/wc/still-site.webp",
-    alt: "The ball rolls through a round door in a large browser window.",
-  },
-  {
-    id: "shop",
-    short: "Shop",
-    title: "Then they buy.",
-    text: "Shopify stores that are easy to run and hard to leave with an empty cart.",
-    still: "/wc/still-shop.webp",
-    alt: "The ball passes a small shop with a striped awning and stacked parcels.",
-  },
-  {
-    id: "software",
-    short: "Software",
-    title: "We do the heavy lifting.",
-    text: "Custom software for the work that eats your day. If you still do it by hand or in a spreadsheet, we can probably build it.",
-    still: "/wc/still-software.webp",
-    alt: "A tall orange wheel lifts the ball to a higher rail.",
-  },
-  {
-    id: "erp",
-    short: "ERP",
-    title: "Everything moves together.",
-    text: "One ERP system for sales, stock, finance, people and purchasing. Nobody types the same thing twice.",
-    still: "/wc/still-erp.webp",
-    alt: "Five coloured balls roll side by side, held together by one orange beam.",
-  },
-  {
-    id: "reports",
-    short: "Reports",
-    title: "You see what works.",
-    text: "Clear reports, so your next step is a decision and not a guess.",
-    still: "/wc/still-reports.webp",
-    alt: "The ball jumps up a row of bars that get higher every time.",
-  },
-  {
-    id: "all",
-    short: "Again",
-    title: "And it starts again.",
-    text: "Every customer who comes back begins the ride one step higher.",
-    still: "/wc/still-all.webp",
-    alt: "The whole machine: bowl, website, shop, wheel, lanes and bars, with many balls rolling.",
-  },
-];
-
-/** The five departments on the ERP beam, in the order you see the balls. */
-export const departments = [
-  { name: "Sales", colour: "navy" },
-  { name: "Stock", colour: "sun" },
-  { name: "Finance", colour: "orange" },
-  { name: "People", colour: "green" },
-  { name: "Purchasing", colour: "sky" },
-] as const;
-
 export const home = {
-  doors: [
-    {
-      title: "You run a business in Sri Lanka.",
-      text: "We know how it works here: customers on WhatsApp, prices in rupees, staff who need it simple.",
-      href: "/erp/",
-      link: "See ERP",
-      colour: "peach",
-    },
-    {
-      title: "You are starting something.",
-      text: "From first idea to a product people can use, and then the next version.",
-      href: "/software/",
-      link: "See custom software",
-      colour: "honey",
-    },
-    {
-      title: "You are an agency.",
-      text: "Your client, your name, our hands.",
-      href: "/agencies/",
-      link: "See how we work with agencies",
-      colour: "blue",
-    },
-  ],
+  lead: "Custom software, ERP systems, websites and online shops, and the marketing that brings people to them.",
+  demo: {
+    title: "One order, every department",
+    hint: "Try it. This is a working demo with example data.",
+    caption: "One order, typed once. Sales, stock, finance and reports all read the same record. That is what we mean by a system.",
+  },
   what: {
-    title: "What we do",
-    text: "Custom software, ERP systems, websites, Shopify stores, marketing and social media management, for businesses in Sri Lanka and startups anywhere. Take one, or let them work together.",
+    title: "What we build",
+    text: "Take one, or let them work together.",
+  },
+  who: {
+    title: "Who we work with",
+    photoAlt: "Boxes on high shelves in a warehouse",
+    groups: [
+      {
+        title: "Businesses in Sri Lanka",
+        text: "We know how it works here: customers on WhatsApp, prices in rupees, staff who need it simple.",
+        href: "/erp/",
+        link: "See ERP systems",
+      },
+      {
+        title: "Startups anywhere",
+        text: "From first idea to a product people can use, and then the next version.",
+        href: "/software/",
+        link: "See custom software",
+      },
+      {
+        title: "Agencies",
+        text: "Your client, your name, our hands. An NDA is fine.",
+        href: "/agencies/",
+        link: "See how we work with agencies",
+      },
+    ],
   },
   how: {
     title: "How we work",
-    stops: [
+    steps: [
       { name: "Discover", text: "We learn the business, the customers and the goal." },
       { name: "Design", text: "Structure and look, agreed before any code." },
       { name: "Build", text: "Developed, tested and loaded with your content." },
       { name: "Grow", text: "Improvements, marketing and social media after launch." },
     ],
   },
-  proof: {
-    before: "This page was ready in",
-    after: "seconds on your device.",
-    line: "No template. No page builder. The ride you just took is code we wrote.",
-  },
   which: {
     title: "Which one do I need?",
+    text: "A short, honest answer. If you are not sure, ask us.",
     answers: [
-      { name: "WordPress", text: "for sites with a lot of content that you want to edit yourself.", href: "/websites/", link: "See websites" },
-      { name: "Shopify", text: "when selling is the main thing.", href: "/shopify/", link: "See Shopify stores" },
-      { name: "Next.js", text: "when speed and design matter most.", href: "/websites/", link: "See websites" },
-      { name: "Custom software", text: "when nothing on the shelf fits how you work.", href: "/software/", link: "See custom software" },
+      { name: "WordPress", text: "For sites with a lot of content that you want to edit yourself.", href: "/websites/" },
+      { name: "Shopify", text: "When selling is the main thing.", href: "/shopify/" },
+      { name: "Next.js", text: "When speed and design matter most.", href: "/websites/" },
+      { name: "Custom software", text: "When nothing on the shelf fits how you work.", href: "/software/" },
     ],
   },
-  last: { title: "Ready when you are." },
+  end: {
+    title: "Tell us what slows you down.",
+    text: "Write it in your own words, on WhatsApp or by email.",
+  },
 };
 
-export const emptyProducts = "Our own products are getting ready for the track.";
+export const emptyProducts = "Our own products are on the way.";
+export const emptyWork = "Our projects will be shown here.";
