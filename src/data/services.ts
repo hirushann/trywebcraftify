@@ -481,4 +481,10 @@ export const services: Service[] = [
 /** The title above "fitsWith" on every service page. */
 export const fitsWithTitle = "How it fits with the rest";
 
+/** "Custom software" becomes "See custom software"; names such as ERP and Shopify keep their capital. */
+export const seeLabel = (s: Pick<Service, "slug" | "name">) =>
+  s.slug === "agencies"
+    ? "See how we work with agencies"
+    : `See ${s.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()).replace("shopify", "Shopify")}`;
+
 export const service = (slug: Service["slug"]) => services.find((s) => s.slug === slug)!;

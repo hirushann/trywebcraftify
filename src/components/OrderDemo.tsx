@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { visit } from "@/lib/visit";
 import styles from "./OrderDemo.module.css";
 
 // The working system: a small shop with three items. All figures are example data.
@@ -165,6 +166,7 @@ export default function OrderDemo({ title, hint, heading = false }: { title: str
           onSubmit={(e) => {
             e.preventDefault();
             touched.current = true;
+            visit.done("demo");
             place();
           }}
         >

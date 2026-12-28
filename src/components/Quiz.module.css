@@ -1,0 +1,157 @@
+.quiz {
+  min-width: 0;
+}
+/* the card and the plain list are white: they stand on a dark band */
+.card {
+  background: #fff;
+  color: var(--body);
+  border-radius: 12px;
+  padding: clamp(24px, 3.6vw, 52px);
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+}
+:global(html:not(.js)) .card {
+  display: none;
+}
+:global(html.js) .all {
+  display: none;
+}
+
+/* one mark per sentence: green when the answer was right, orange when it was not */
+.dots {
+  display: flex;
+  gap: 8px;
+  margin-bottom: clamp(22px, 3vw, 38px);
+}
+.dots li {
+  width: 34px;
+  height: 6px;
+  border-radius: 3px;
+  background: #c3cfe1;
+  transition: background 0.25s;
+}
+.dots .now {
+  background: var(--navy);
+}
+.dots .good {
+  background: var(--good);
+}
+.dots .miss {
+  background: var(--orange);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  animation: step 0.36s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes step {
+  from {
+    opacity: 0;
+    transform: translateX(26px);
+  }
+}
+.count {
+  color: var(--body);
+  font-weight: 600;
+  font-size: 16px;
+}
+.say {
+  font: 700 clamp(26px, 2.9vw, 40px) / 1.16 var(--display);
+  letter-spacing: -0.012em;
+  color: var(--navy);
+  margin-top: 8px;
+  max-width: 19em;
+  text-wrap: balance;
+}
+.say:focus,
+.verdict:focus {
+  outline: 0;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+  margin-top: auto;
+  padding-top: 30px;
+}
+.pick {
+  min-width: 150px;
+  min-height: 58px;
+  font-size: 18px;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+.pick:active {
+  transform: scale(0.97);
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  animation: result 0.3s ease-out;
+}
+@keyframes result {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.verdict {
+  align-self: start;
+  margin-top: 22px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+.verdict.good {
+  background: var(--good-bg);
+  color: #12583a;
+}
+.verdict.miss {
+  background: var(--warn-bg);
+  color: #8a3606;
+}
+.why {
+  margin-top: 14px;
+  color: var(--ink);
+  font-size: clamp(18px, 1.5vw, 20px);
+  line-height: 1.55;
+  max-width: 36em;
+}
+
+.all {
+  background: #fff;
+  color: var(--body);
+  border-radius: 12px;
+  padding: 8px clamp(24px, 3.6vw, 52px);
+}
+.all li {
+  padding: 22px 0;
+}
+.all li + li {
+  border-top: 1px solid var(--line);
+}
+.all p {
+  margin-top: 6px;
+}
+
+@media (max-width: 760px) {
+  .card {
+    min-height: 540px;
+    border-radius: 10px;
+  }
+  .dots li {
+    flex: 1;
+    width: auto;
+  }
+  .pick {
+    flex: 1 1 130px;
+    min-width: 0;
+  }
+}

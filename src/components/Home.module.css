@@ -45,6 +45,39 @@
   color: var(--ink);
   max-width: 33em;
 }
+/* "I run a shop": one line that takes the visitor to their own kind of business */
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 26px;
+  font: 600 19px/1.3 var(--text);
+  color: var(--navy);
+}
+:global(html:not(.js)) .pick {
+  display: none;
+}
+.pick select {
+  appearance: none;
+  min-height: 48px;
+  padding: 0 44px 0 14px;
+  border: 0;
+  border-bottom: 2px solid var(--navy);
+  border-radius: 6px 6px 0 0;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231e356a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    right 14px center / 12px no-repeat;
+  font: inherit;
+  color: var(--navy);
+  cursor: pointer;
+  max-width: 100%;
+}
+.pick :global(.btn) {
+  min-height: 48px;
+  padding: 0 20px;
+  font-size: 16px;
+}
 .caption {
   padding: 22px 0 0;
   max-width: none;
@@ -84,7 +117,38 @@
   border-top: 1px solid #c3cfe1;
 }
 .whoText li p {
-  margin: 6px 0 10px;
+  margin: 6px 0 0;
+}
+.whoText li b {
+  color: var(--orange-dark);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.whoText > :global(.link) {
+  display: inline-block;
+  margin-top: 8px;
+}
+.about {
+  padding-top: 26px;
+  border-top: 1px solid #c3cfe1;
+}
+.about p {
+  margin-top: 8px;
+}
+
+/* ---------- true or not ---------- */
+.know {
+  background: var(--deep);
+  color: #cdd9ee;
+}
+.know h2 {
+  color: #fff;
+}
+.knowGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
 }
 
 /* ---------- how ---------- */
@@ -111,6 +175,99 @@
 }
 .steps p {
   margin-top: 8px;
+}
+.steps {
+  counter-reset: step;
+}
+.steps h3::before {
+  counter-increment: step;
+  content: counter(step);
+  display: block;
+  font: 700 clamp(44px, 4.6vw, 68px) / 1 var(--display);
+  letter-spacing: -0.02em;
+  color: #b9c6dc;
+  margin-bottom: 14px;
+}
+/* while the visitor scrolls past, the line turns orange one step after the other */
+@supports (animation-timeline: view()) {
+  @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+    .steps li::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: -3px;
+      width: 100%;
+      height: 3px;
+      background: var(--orange);
+      transform-origin: 0 50%;
+      animation: fill linear both;
+      animation-timeline: view();
+      animation-range: cover 22% cover 32%;
+    }
+    .steps li:nth-child(2)::after {
+      animation-range: cover 32% cover 42%;
+    }
+    .steps li:nth-child(3)::after {
+      animation-range: cover 42% cover 52%;
+    }
+    .steps li:nth-child(4)::after {
+      animation-range: cover 52% cover 62%;
+    }
+    .steps li::before {
+      z-index: 1;
+    }
+  }
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ---------- answers ---------- */
+.faq {
+  border-bottom: 1px solid var(--line);
+  align-self: start;
+}
+.faq details {
+  border-top: 1px solid var(--line);
+}
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary h3 {
+  font-size: clamp(20px, 1.7vw, 23px);
+}
+.faq summary:hover h3 {
+  color: var(--orange-deep);
+}
+/* a plus that turns into a minus */
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background:
+    linear-gradient(var(--navy), var(--navy)) center / 16px 2px no-repeat,
+    linear-gradient(var(--navy), var(--navy)) center / 2px 16px no-repeat;
+  transition: transform 0.25s;
+}
+.faq details[open] summary::after {
+  background: linear-gradient(var(--orange-dark), var(--orange-dark)) center / 16px 2px no-repeat;
+  transform: rotate(180deg);
+}
+.faq details p {
+  padding: 0 40px 24px 0;
+  color: var(--ink);
 }
 
 /* ---------- which ---------- */
@@ -174,6 +331,7 @@
   }
 }
 @media (max-width: 1080px) {
+  .knowGrid,
   .whichGrid,
   .whoGrid {
     grid-template-columns: 1fr;

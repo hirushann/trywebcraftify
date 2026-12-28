@@ -1,23 +1,30 @@
+import Audiences from "@/components/Audiences";
 import Builder from "@/components/Builder";
+import HeroPick from "@/components/HeroPick";
 import { waLink } from "@/components/Contact";
 import styles from "@/components/Home.module.css";
+import Journey from "@/components/Journey";
 import JsonLd from "@/components/JsonLd";
 import OrderDemo from "@/components/OrderDemo";
 import ProductList from "@/components/ProductList";
+import Quiz from "@/components/Quiz";
 import Services from "@/components/Services";
+import Speed from "@/components/Speed";
 import WorkList from "@/components/WorkList";
 import { products } from "@/data/products";
 import { contact, home, site } from "@/data/site";
 import { work } from "@/data/work";
 import { photoSet, photoSrc } from "@/lib/img";
 import { organizationId, pageMeta } from "@/lib/meta";
+import { updated } from "@/lib/updated";
 
-export const metadata = pageMeta("/", "WebCraftify | Custom software, ERP, websites and Shopify", site.description);
+export const metadata = pageMeta("/", home.meta.title, home.meta.description);
 
 export default function Home() {
   return (
     <>
-      <section className={styles.hero}>
+      <Journey />
+      <section className={styles.hero} id="demo">
         <div className={styles.photo}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -44,9 +51,18 @@ export default function Home() {
                 </a>
               )}
             </div>
+            <HeroPick />
           </div>
           <OrderDemo heading title={home.demo.title} hint={home.demo.hint} />
           <p className={styles.caption}>{home.demo.caption}</p>
+        </div>
+      </section>
+
+      <section className="sec mist" id="you" tabIndex={-1}>
+        <div className="wrap">
+          <h2>{home.you.title}</h2>
+          <p className="lead">{home.you.text}</p>
+          <Audiences />
         </div>
       </section>
 
@@ -58,7 +74,31 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={styles.who} id="who">
+      <section className={`sec ${styles.know}`} id="know">
+        <div className={`wrap ${styles.knowGrid}`}>
+          <div>
+            <h2>{home.know.title}</h2>
+            <p className="lead">{home.know.text}</p>
+          </div>
+          <Quiz />
+        </div>
+      </section>
+
+      <section className="sec" id="how">
+        <div className="wrap">
+          <h2>{home.how.title}</h2>
+          <ol className={styles.steps}>
+            {home.how.steps.map((s) => (
+              <li key={s.name}>
+                <h3>{s.name}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className={styles.who} id="proof">
         <div className={styles.whoGrid}>
           <div className={styles.whoPic}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -66,7 +106,7 @@ export default function Home() {
               src={photoSrc("warehouse", 960)}
               srcSet={photoSet("warehouse")}
               sizes="(max-width: 1080px) 100vw, 50vw"
-              alt={home.who.photoAlt}
+              alt={home.proof.photoAlt}
               width={2400}
               height={1597}
               loading="lazy"
@@ -74,18 +114,32 @@ export default function Home() {
             />
           </div>
           <div className={styles.whoText}>
-            <h2>{home.who.title}</h2>
+            <h2>{home.proof.title}</h2>
+            <p className="lead">{home.proof.text}</p>
             <ul>
-              {home.who.groups.map((g) => (
-                <li key={g.href}>
-                  <h3>{g.title}</h3>
-                  <p>{g.text}</p>
-                  <a className="link" href={g.href}>
-                    {g.link}
-                  </a>
+              <li>
+                <Speed />
+              </li>
+              {home.proof.points.map((p) => (
+                <li key={p.title}>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
                 </li>
               ))}
             </ul>
+            {home.proof.about && (
+              <div className={styles.about}>
+                <h3>{home.proof.about.title}</h3>
+                {home.proof.about.text.map((t) => (
+                  <p key={t}>{t}</p>
+                ))}
+              </div>
+            )}
+            {work.length > 0 && (
+              <a className="link" href="#work">
+                {home.proof.work}
+              </a>
+            )}
           </div>
         </div>
       </section>
@@ -107,20 +161,6 @@ export default function Home() {
         </section>
       )}
 
-      <section className="sec" id="how">
-        <div className="wrap">
-          <h2>{home.how.title}</h2>
-          <ol className={styles.steps}>
-            {home.how.steps.map((s) => (
-              <li key={s.name}>
-                <h3>{s.name}</h3>
-                <p>{s.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       <section className={`sec ${styles.which}`}>
         <div className={`wrap ${styles.whichGrid}`}>
           <div>
@@ -139,6 +179,25 @@ export default function Home() {
               ))}
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section className={`sec ${styles.which}`} id="answers">
+        <div className={`wrap ${styles.whichGrid}`}>
+          <div>
+            <h2>{home.faq.title}</h2>
+            <p className="lead">{home.faq.text}</p>
+          </div>
+          <div className={styles.faq}>
+            {home.faq.items.map((f, i) => (
+              <details key={f.q} name="answers" open={i === 0}>
+                <summary>
+                  <h3>{f.q}</h3>
+                </summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -175,6 +234,21 @@ export default function Home() {
           description: site.description,
           inLanguage: "en",
           publisher: { "@id": organizationId },
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "@id": `${site.url}/#webpage`,
+          url: `${site.url}/`,
+          name: home.meta.title,
+          description: home.meta.description,
+          inLanguage: "en",
+          dateModified: updated,
+          isPartOf: { "@id": `${site.url}/#website` },
+          about: { "@id": organizationId },
+          primaryImageOfPage: `${site.url}/wc/og.jpg`,
         }}
       />
     </>

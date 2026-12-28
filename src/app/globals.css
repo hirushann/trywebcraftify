@@ -130,6 +130,9 @@ section:focus {
 .btn:hover {
   background: #ff8340;
 }
+.btn:active {
+  transform: translateY(1px);
+}
 .btn.line {
   background: #fff;
   border-color: var(--navy);

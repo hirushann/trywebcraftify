@@ -46,4 +46,5 @@ next-env.d.ts
 wrangler.jsonc
 .claude/
 public/sitemap.xml
+public/llms.txt
 EXAMPLE.jpg

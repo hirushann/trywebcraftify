@@ -1,18 +1,44 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { waLink } from "./Contact";
+import { audience } from "@/data/audiences";
 import { contact } from "@/data/site";
-import { businesses, MAX_PROBLEMS, parts, plan as words, problems, type PartId } from "@/data/plan";
+import { businesses, MAX_PROBLEMS, parts, plan as words, problems, timing, today, type PartId } from "@/data/plan";
+import { useVisit, visit } from "@/lib/visit";
 import styles from "./Builder.module.css";
 
-/** Get your plan: two questions, and a paper beside them that writes itself. Nothing is stored. */
+/** The number of questions. The step after the last one shows the finished plan. */
+const QUESTIONS = 5;
+
+/**
+ * Get your plan: five questions, one at a time, and a paper beside them that writes itself.
+ * Nothing is stored. Without scripts all questions stand under each other as one plain form.
+ */
 export default function Builder() {
-  const [business, setBusiness] = useState("");
+  const { business, asked } = useVisit();
+  const [step, setStep] = useState(0);
+  const [back, setBack] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
+  const [have, setHave] = useState("");
+  const [when, setWhen] = useState("");
   const [fields, setFields] = useState({ name: "", company: "", about: "" });
   const [note, setNote] = useState("");
   const [fallback, setFallback] = useState("");
+
+  const stage = useRef<HTMLDivElement>(null);
+  /** true once the visitor has moved between questions: only then does a question take the focus. */
+  const [moved, setMoved] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  // "Make this my plan" higher on the page: the first question is answered, so open the second
+  const [seen, setSeen] = useState(asked);
+  if (asked !== seen) {
+    setSeen(asked);
+    setBack(false);
+    setStep(1);
+    setMoved(true);
+  }
 
   // a service page can send the visitor here with one problem already ticked
   useEffect(() => {
@@ -20,21 +46,30 @@ export default function Builder() {
     if (!pick || !problems.some((p) => p.id === pick)) return;
     const id = requestAnimationFrame(() => {
       setPicked([pick]);
-      if (pick === "too-much-work") setBusiness("agency");
+      if (pick === "too-much-work") visit.business("agency");
     });
     return () => cancelAnimationFrame(id);
   }, []);
 
+  // a new question takes the focus, so a screen reader reads it and the keyboard starts there
+  useEffect(() => {
+    if (!moved) return;
+    stage.current?.querySelector<HTMLElement>("[data-on] [data-title]")?.focus({ preventScroll: true });
+  }, [step, moved]);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
   const shop = businesses.find((b) => b.id === business);
   const plan = useMemo(() => {
     const chosen = problems.filter((p) => picked.includes(p.id));
-    const ids: PartId[] = chosen.length ? [...new Set(chosen.map((p) => p.part))] : shop ? [shop.part] : [];
+    // nothing ticked yet: the usual first steps for this kind of business
+    if (!chosen.length) {
+      const first = shop ? (audience(shop.id)?.first ?? [{ part: shop.part, text: shop.start }]) : [];
+      return first.map((f) => ({ id: f.part, ...parts[f.part], lines: [f.text] }));
+    }
+    const ids: PartId[] = [...new Set(chosen.map((p) => p.part))];
     return ids
       .sort((a, b) => parts[a].order - parts[b].order)
-      .map((id) => {
-        const lines = chosen.filter((p) => p.part === id).map((p) => p.build);
-        return { id, ...parts[id], lines: lines.length ? lines : shop ? [shop.start] : [] };
-      });
+      .map((id) => ({ id, ...parts[id], lines: chosen.filter((p) => p.part === id).map((p) => p.build) }));
   }, [picked, shop]);
 
   const text = [
@@ -42,6 +77,8 @@ export default function Builder() {
     "",
     shop && `${words.q1} ${shop.label}`,
     picked.length > 0 && `${words.q2} ${problems.filter((p) => picked.includes(p.id)).map((p) => p.label).join(", ")}`,
+    have && `${words.q3} ${have}`,
+    when && `${words.q4} ${when}`,
     "",
     `${words.listTitle}:`,
     ...plan.map((p, i) => `${i + 1}. ${p.name}: ${p.lines.join(" ")}`),
@@ -54,6 +91,32 @@ export default function Builder() {
     .join("\n")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
+
+  const go = (to: number) => {
+    clearTimeout(timer.current);
+    setNote("");
+    setFallback("");
+    // a plan with nothing on it is not a plan: back to the first question
+    if (to >= QUESTIONS && !plan.length) {
+      setBack(true);
+      setStep(0);
+      setNote(words.chooseFirst);
+      setMoved(true);
+      return;
+    }
+    if (to >= QUESTIONS) visit.done("plan");
+    setBack(to < step);
+    setStep(Math.max(0, Math.min(QUESTIONS, to)));
+    setMoved(true);
+  };
+
+  /** A question with one answer moves on by itself after a tap. With the keyboard the visitor presses Next. */
+  const tapped = (e: React.MouseEvent) => {
+    if (e.detail === 0 || !(e.target as Element).closest("label")) return;
+    const next = step + 1;
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => go(next), window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 320);
+  };
 
   /** The two send buttons are links, so the message can be read before it is sent. An empty plan is not sent. */
   const check = (e: React.MouseEvent) => {
@@ -82,6 +145,23 @@ export default function Builder() {
   };
   const full = picked.length >= MAX_PROBLEMS;
   const none = !contact.email && !contact.whatsapp;
+  const done = step >= QUESTIONS;
+  const answered = [!!shop, picked.length > 0, !!have, !!when, !!(fields.name || fields.company || fields.about)];
+  const on = (n: number) => (step === n ? { "data-on": "", className: styles.on } : {});
+  const input = (key: "name" | "company" | "about", placeholder: string) => (
+    <input
+      type="text"
+      name={key}
+      value={fields[key]}
+      placeholder={placeholder}
+      aria-label={key === "about" ? words.fields.line : words.fields[key]}
+      maxLength={key === "about" ? 160 : 80}
+      autoComplete={key === "name" ? "name" : key === "company" ? "organization" : "off"}
+      onChange={(e) => setFields((f) => ({ ...f, [key]: e.target.value }))}
+      // Enter in a text line moves on; it never sends anything
+      onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), go(QUESTIONS))}
+    />
+  );
 
   return (
     <section id="plan" tabIndex={-1} className={`sec navy ${styles.plan}`}>
@@ -94,114 +174,163 @@ export default function Builder() {
           <p className={styles.noscript}>{words.noscript}</p>
         </noscript>
 
-        <form className={styles.grid} onSubmit={(e) => e.preventDefault()}>
-          <div>
-            <fieldset>
-              <legend>{words.q1}</legend>
-              <div className={styles.opts}>
-                {businesses.map((b) => (
-                  <label key={b.id}>
-                    <input
-                      type="radio"
-                      name="business"
-                      value={b.label}
-                      checked={business === b.id}
-                      onChange={() => {
-                        setBusiness(b.id);
-                        setNote("");
-                      }}
-                    />
-                    {b.label}
-                  </label>
+        <form className={`${styles.grid} ${done ? styles.final : ""}`} onSubmit={(e) => e.preventDefault()}>
+          <div className={styles.ask}>
+            <div className={styles.progress}>
+              <p aria-live="polite">{done ? words.ready : words.count(step + 1, QUESTIONS)}</p>
+              <ol aria-hidden="true">
+                {answered.map((a, i) => (
+                  <li key={i} className={i === step ? styles.now : i < step || done ? styles.past : undefined} />
                 ))}
-              </div>
-            </fieldset>
+              </ol>
+            </div>
 
-            <fieldset className={styles.last}>
-              <legend>
-                {words.q2}{" "}
-                <small id="q2hint" aria-live="polite">
-                  {full ? words.full : words.q2hint}
-                </small>
-              </legend>
-              <div className={styles.opts}>
-                {problems.map((p) => (
-                  <label key={p.id}>
-                    <input
-                      type="checkbox"
-                      name="problem"
-                      value={p.label}
-                      checked={picked.includes(p.id)}
-                      disabled={full && !picked.includes(p.id)}
-                      onChange={() => toggle(p.id)}
-                      aria-describedby="q2hint"
-                    />
-                    {p.label}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          </div>
-
-          <aside className={styles.paper}>
-            <div aria-live="polite">
-              <h3>{words.paper}</h3>
-              <p className={styles.for}>{shop ? `For ${shop.label.replace(/^A/, "a")}` : words.listTitle}</p>
-              {plan.length ? (
-                <ol>
-                  {plan.map((p) => (
-                    <li key={p.id}>
-                      <span>
-                        <b>{p.name}</b>
-                        {p.lines.join(" ")}
-                      </span>
-                    </li>
+            <div ref={stage} className={`${styles.stage} ${back ? styles.back : ""}`}>
+              <fieldset {...on(0)}>
+                <legend tabIndex={-1} data-title>
+                  {words.q1}
+                </legend>
+                <div className={styles.opts} onClick={tapped}>
+                  {businesses.map((b) => (
+                    <label key={b.id}>
+                      <input
+                        type="radio"
+                        name="business"
+                        value={b.label}
+                        checked={business === b.id}
+                        onChange={() => {
+                          visit.business(b.id);
+                          visit.done("you");
+                          setNote("");
+                        }}
+                      />
+                      {b.label}
+                    </label>
                   ))}
-                </ol>
-              ) : (
-                <p className={styles.empty}>{words.empty}</p>
-              )}
-            </div>
+                </div>
+              </fieldset>
 
-            <div className={styles.fields}>
-              {(["name", "company", "about"] as const).map((key) => (
-                <label key={key}>
+              <fieldset {...on(1)}>
+                <legend tabIndex={-1} data-title>
+                  {words.q2}{" "}
+                  <small id="q2hint" aria-live="polite">
+                    {full ? words.full : words.q2hint}
+                  </small>
+                </legend>
+                <div className={styles.opts}>
+                  {problems.map((p) => (
+                    <label key={p.id}>
+                      <input
+                        type="checkbox"
+                        name="problem"
+                        value={p.label}
+                        checked={picked.includes(p.id)}
+                        disabled={full && !picked.includes(p.id)}
+                        onChange={() => toggle(p.id)}
+                        aria-describedby="q2hint"
+                      />
+                      {p.label}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <fieldset {...on(2)}>
+                <legend tabIndex={-1} data-title>
+                  {words.q3}
+                </legend>
+                <div className={styles.opts} onClick={tapped}>
+                  {today.map((t) => (
+                    <label key={t}>
+                      <input type="radio" name="today" value={t} checked={have === t} onChange={() => setHave(t)} />
+                      {t}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <fieldset {...on(3)}>
+                <legend tabIndex={-1} data-title>
+                  {words.q4}
+                </legend>
+                <div className={`${styles.opts} ${styles.one}`} onClick={tapped}>
+                  {timing.map((t) => (
+                    <label key={t}>
+                      <input type="radio" name="start" value={t} checked={when === t} onChange={() => setWhen(t)} />
+                      {t}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <fieldset {...on(4)}>
+                <legend tabIndex={-1} data-title>
+                  {words.q5} <small>{words.q5hint}</small>
+                </legend>
+                <p className={styles.sentence}>
                   <span>
-                    {key === "about" ? words.fields.line : words.fields[key]} <small>{words.optional}</small>
+                    {words.sentence.a} {input("name", "your name")}
+                  </span>{" "}
+                  <span>
+                    {words.sentence.b} {input("company", "your company")}
                   </span>
-                  <input
-                    type="text"
-                    name={key}
-                    value={fields[key]}
-                    maxLength={key === "about" ? 160 : 80}
-                    autoComplete={key === "name" ? "name" : key === "company" ? "organization" : "off"}
-                    onChange={(e) => setFields((f) => ({ ...f, [key]: e.target.value }))}
-                  />
-                </label>
-              ))}
+                </p>
+                <p className={styles.sentence}>
+                  <span className={styles.wide}>
+                    {words.sentence.c} {input("about", "write it here")}
+                  </span>
+                </p>
+              </fieldset>
+
+              <div {...on(QUESTIONS)} className={`${styles.ready} ${done ? styles.on : ""}`}>
+                <h3 tabIndex={-1} data-title>
+                  {words.ready}
+                </h3>
+                <p>{words.readyText}</p>
+                <div className={styles.send}>
+                  {contact.whatsapp && (
+                    <a className="btn" href={waLink(contact.whatsapp, text)} target="_blank" rel="noopener" onClick={check}>
+                      {words.whatsapp}
+                    </a>
+                  )}
+                  {contact.email && (
+                    <a
+                      className={`btn ${contact.whatsapp ? "ghost" : ""}`}
+                      href={`mailto:${contact.email}?subject=${encodeURIComponent(words.subject)}&body=${encodeURIComponent(text)}`}
+                      onClick={check}
+                    >
+                      {words.email}
+                    </a>
+                  )}
+                  {none && (
+                    <button type="button" className="btn" onClick={copy}>
+                      {words.copy}
+                    </button>
+                  )}
+                </div>
+                {fallback && (
+                  <textarea className={styles.fallback} readOnly value={fallback} rows={10} aria-label="Your plan" onFocus={(e) => e.target.select()} />
+                )}
+              </div>
             </div>
 
-            <div className={styles.send}>
-              {contact.whatsapp && (
-                <a className="btn" href={waLink(contact.whatsapp, text)} target="_blank" rel="noopener" onClick={check}>
-                  {words.whatsapp}
-                </a>
+            <p className={styles.note} role="status">
+              {note}
+            </p>
+
+            <div className={styles.nav}>
+              {step > 0 && (
+                <button type="button" className={styles.prev} onClick={() => go(done ? 0 : step - 1)}>
+                  {done ? words.change : words.back}
+                </button>
               )}
-              {contact.email && (
-                <a
-                  className={`btn ${contact.whatsapp ? "line" : ""}`}
-                  href={`mailto:${contact.email}?subject=${encodeURIComponent(words.subject)}&body=${encodeURIComponent(text)}`}
-                  onClick={check}
-                >
-                  {words.email}
-                </a>
-              )}
-              {none && (
-                <button type="button" className="btn" onClick={copy}>
-                  {words.copy}
+              {!done && (
+                <button type="button" className={`btn ${step === QUESTIONS - 1 || answered[step] ? "" : "ghost"}`} onClick={() => go(step + 1)}>
+                  {step === QUESTIONS - 1 ? words.see : answered[step] ? words.next : words.skip}
                 </button>
               )}
             </div>
+
             {contact.email && (
               // Without scripts the form itself goes to the mail program. The address sits on this button
               // and not on the form, because a browser reads a form that posts to "mailto:" as not secure.
@@ -211,11 +340,49 @@ export default function Builder() {
                 </button>
               </noscript>
             )}
-            <p className={styles.note} role="status">
-              {note}
+          </div>
+
+          <aside className={styles.paper} aria-live="polite">
+            <h3>{words.paper}</h3>
+            <p className={styles.for}>
+              {shop ? `For ${shop.label.replace(/^A/, "a")}` : words.listTitle}
+              {(fields.name || fields.company) && <b>{[fields.name, fields.company].filter(Boolean).join(", ")}</b>}
             </p>
-            {fallback && (
-              <textarea className={styles.fallback} readOnly value={fallback} rows={10} aria-label="Your plan" onFocus={(e) => e.target.select()} />
+            {plan.length ? (
+              <ol>
+                {plan.map((p) => (
+                  <li key={`${p.id} ${p.lines.join()}`}>
+                    <span>
+                      <b>{p.name}</b>
+                      {p.lines.join(" ")}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p className={styles.empty}>{words.empty}</p>
+            )}
+            {(have || when || fields.about) && (
+              <dl className={styles.facts}>
+                {have && (
+                  <div>
+                    <dt>{words.todayLabel}</dt>
+                    <dd>{have}</dd>
+                  </div>
+                )}
+                {when && (
+                  <div>
+                    <dt>{words.timingLabel}</dt>
+                    <dd>{when}</dd>
+                  </div>
+                )}
+                {fields.about && (
+                  <div>
+                    <dt>{words.noteLabel}</dt>
+                    <dd>{fields.about}</dd>
+                  </div>
+                )}
+              </dl>
             )}
           </aside>
         </form>

@@ -32,6 +32,9 @@ export type Business = {
 export const businesses: Business[] = [
   { id: "shop", label: "A shop", part: "shop", start: "An online shop beside your counter." },
   { id: "restaurant", label: "A restaurant or café", part: "website", start: "A website with your menu, your hours and how to order." },
+  { id: "salon", label: "A salon", part: "software", start: "Online booking, so customers pick a free time themselves." },
+  { id: "clinic", label: "A clinic", part: "software", start: "A booking system, so patients choose a time themselves." },
+  { id: "hotel", label: "A hotel or guesthouse", part: "website", start: "A website with your rooms, your photos and a way to ask for a date." },
   { id: "service", label: "A service business", part: "website", start: "A website that explains your service and takes requests." },
   { id: "school", label: "A school or institute", part: "website", start: "A website for courses, news and enquiries." },
   { id: "factory", label: "A factory or distributor", part: "erp", start: "One system for stock, sales and purchasing." },
@@ -62,16 +65,38 @@ export const problems: Problem[] = [
   { id: "too-much-work", label: "We have too much work (agency)", part: "software", build: "Our developers on your projects, under your name." },
 ];
 
+/** Two more questions. The answers go into the plan and the message as they are. */
+export const today = ["Nothing yet", "A website", "An online shop", "Spreadsheets", "A system we have outgrown"];
+export const timing = ["As soon as possible", "In the next few months", "No date yet"];
+
 export const plan = {
   title: "Get your plan",
-  intro: "Answer two questions and see what we would build first. Nothing is stored.",
+  intro: "Five short questions, one at a time. Your plan writes itself while you answer. Nothing is stored.",
+  /** "Question 2 of 5" */
+  count: (n: number, of: number) => `Question ${n} of ${of}`,
   q1: "What do you run?",
   q2: "What slows you down?",
   q2hint: "Choose up to four",
   full: "That is four. Take one off to add another.",
+  q3: "What do you have today?",
+  q4: "When would you like to start?",
+  q5: "Who are we writing this for?",
+  q5hint: "Leave empty what you do not want to say.",
+  /** The last question is a sentence with three gaps. */
+  sentence: { a: "My name is", b: "and I run", c: "One more thing you should know:" },
+  next: "Next",
+  skip: "Skip",
+  back: "Back",
+  see: "See my plan",
+  ready: "Your plan is ready.",
+  readyText: "Read it over, then send it to us. It opens in WhatsApp or in your mail program, so you see every word before it goes.",
+  change: "Change an answer",
   paper: "Your project plan",
   listTitle: "What we would build, in this order",
   empty: "Choose what you run, or what slows you down. The plan writes itself here.",
+  todayLabel: "Today",
+  timingLabel: "Start",
+  noteLabel: "Note",
   fields: {
     name: "Your name",
     company: "Company",

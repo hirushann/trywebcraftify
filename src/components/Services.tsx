@@ -2,12 +2,11 @@
 
 import { useState } from "react";
 import ServiceScreen from "./ServiceScreen";
-import { services } from "@/data/services";
+import { seeLabel, services } from "@/data/services";
+import { visit } from "@/lib/visit";
 import styles from "./Services.module.css";
 
 const list = services.filter((s) => s.screen);
-/** "Custom software" becomes "See custom software"; names such as ERP and Shopify keep their capital. */
-const see = (name: string) => `See ${name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()).replace("shopify", "Shopify")}`;
 
 /** The six services. Opening one shows its example screen: beside the list on a wide screen, inside the service on a narrow one. */
 export default function Services() {
@@ -18,7 +17,10 @@ export default function Services() {
         {list.map((s, i) => (
           <li key={s.slug} className={open === i ? styles.on : undefined}>
             <h3>
-              <button type="button" aria-expanded={open === i} aria-controls={`service-${s.slug}`} onClick={() => setOpen(i)}>
+              <button type="button" aria-expanded={open === i} aria-controls={`service-${s.slug}`} onClick={() => {
+                  setOpen(i);
+                  visit.done("services");
+                }}>
                 {s.name}
               </button>
             </h3>
@@ -26,7 +28,7 @@ export default function Services() {
               <div>
                 <p>{s.line}</p>
                 <a className="link" href={`/${s.slug}/`}>
-                  {see(s.name)}
+                  {seeLabel(s)}
                 </a>
               </div>
             </div>

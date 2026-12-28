@@ -83,11 +83,23 @@ The two entries marked `dummy: true` are for testing. They show on your computer
 
 | What | File |
 |---|---|
-| Home page: opening, who we work with, how we work, which one do I need | `src/data/site.ts` |
+| Home page: opening, the line of five stops, "True or not?", how we work, the sample of our work, which one do I need, honest answers | `home` in `src/data/site.ts` |
+| "Built around your kind of business": what goes wrong, what we build first and the advice, per kind of business | `src/data/audiences.ts` |
+| The kinds of business themselves (a shop, a clinic, ...) | `businesses` in `src/data/plan.ts` |
 | The service pages (including Social media and Agencies) | `src/data/services.ts` |
 | The questions and advice of Get your plan | `src/data/plan.ts` |
 | The working demo "One order, every department": items, prices, stock | the top of `src/components/OrderDemo.tsx` |
 | The six example screens | `src/components/ServiceScreen.tsx` |
+
+To add a kind of business, add one line to `businesses` in `src/data/plan.ts` and one entry with the same `id` to `src/data/audiences.ts`. It then shows in the opening of Home, in the picker and as an answer to the first question of Get your plan.
+
+Three places are empty on purpose and stay hidden until you fill them:
+
+- **Who you are**: `about` under `proof` in `src/data/site.ts`. Give it a title and one or more paragraphs, for example `{ title: "Who we are", text: ["..."] }`. Write only what is true.
+- **A price to start from**: `from` of a kind of business in `src/data/audiences.ts`, for example `"From Rs ..."`. Only a price you really offer.
+- **Projects**: section 3. Until then Home shows "The first sample of our work is this page."
+
+"True or not?" is a quiz: each sentence in `know.items` has `answer: true` or `false` and a `why`. Keep every `why` true and free of numbers you cannot prove.
 
 Everything in the demo and on the example screens is example data. Keep the words "example" on them, and do not put a real client there.
 
@@ -103,13 +115,20 @@ The site is open for search engines: `LIVE = true` in `src/data/site.ts`. Every 
 |---|---|
 | Title and description of a service page | `meta` of that service in `src/data/services.ts` |
 | The longer text of a service page | `fits` and `about` of that service in `src/data/services.ts` |
-| Title and description of Home | `src/app/page.tsx` and `description` in `src/data/site.ts` |
+| Title and description of Home | `home.meta` in `src/data/site.ts` |
+| The company description used in structured data and in `llms.txt` | `description` in `src/data/site.ts` |
+| The questions and answers on Home ("Honest answers") | `home.faq` in `src/data/site.ts` |
+| Where you work and in which language, for structured data | `reach` in `src/data/site.ts` |
 | Which pages are in the sitemap | `pages` in `src/data/site.ts` |
 
 - Keep a title under about 60 characters and a description under about 160.
 - Products and Work stay out of Google and out of the sitemap while their lists are empty. They join by themselves when you add the first one.
 - To close the site again, set `LIVE = false`. Every page then says "noindex" and the sitemap is removed.
 - After the site is online: open https://trywebcraftify.com/robots.txt and https://trywebcraftify.com/sitemap.xml to check them, add the site in Google Search Console and submit `sitemap.xml` there.
+- AI assistants (ChatGPT, Perplexity, Google's AI answers) read the same pages as Google. What helps them is the same as what helps people: a clear sentence that says what you do, short answers to real questions, and facts that agree everywhere. "Honest answers" on Home is written for that, so keep every answer true on its own.
+- Every build also makes `llms.txt`, a short summary for AI assistants that read it. Google does not use it. It is made from the texts above, so you never edit it by hand.
+- "Last updated" in the footer and the dates in the sitemap are the date of the last change to the site. They set themselves.
+- Nobody can put a site in first place by code alone. What you can add from outside: a Google Business Profile, your LinkedIn, Facebook and Instagram pages (section 1), real projects (section 3), reviews from real customers, and links from other sites.
 - Email and WhatsApp are filled in. Phone, address, LinkedIn, Facebook and Instagram are still empty and stay hidden until you add them (section 1).
 - Still to do by you: check that the text in `src/app/privacy/page.tsx` is true for your server.
 

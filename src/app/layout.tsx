@@ -4,8 +4,10 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import { products } from "@/data/products";
-import { contact, LIVE, site } from "@/data/site";
+import { services } from "@/data/services";
+import { contact, LIVE, reach, site } from "@/data/site";
 import { work } from "@/data/work";
+import { waLink } from "@/components/Contact";
 import { organizationId } from "@/lib/meta";
 import "./globals.css";
 
@@ -35,6 +37,34 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     url: `${site.url}/`,
     logo: `${site.url}/wc/logo.webp`,
     description: site.description,
+    slogan: site.tagline,
+    // where we work and what we know: only what the pages themselves say
+    areaServed: [{ "@type": "Country", name: reach.country }, ...(reach.worldwide ? ["Worldwide"] : [])],
+    knowsLanguage: reach.languages,
+    knowsAbout: services.map((s) => (s.slug === "agencies" ? "White-label development" : s.name)),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Services",
+      itemListElement: services.map((s) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: s.slug === "agencies" ? "White-label development for agencies" : s.name,
+          description: s.meta.description,
+          url: `${site.url}/${s.slug}/`,
+        },
+      })),
+    },
+    ...((contact.email || contact.whatsapp) && {
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        availableLanguage: reach.languages,
+        ...(contact.email && { email: contact.email }),
+        ...(contact.whatsapp && { url: waLink(contact.whatsapp) }),
+        ...(contact.phone && { telephone: contact.phone }),
+      },
+    }),
     ...(contact.email && { email: contact.email }),
     ...(contact.phone && { telephone: contact.phone }),
     ...(contact.address && { address: contact.address }),

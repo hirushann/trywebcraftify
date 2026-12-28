@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
-import { writeSitemap } from "./scripts/sitemap";
+import { writeLlms, writeSitemap } from "./scripts/sitemap";
 
-// Writes public/sitemap.xml when LIVE is true and removes it while the site is closed.
+// Writes public/sitemap.xml and public/llms.txt when LIVE is true and removes them while the site is closed.
 writeSitemap();
+writeLlms();
 
 const nextConfig: NextConfig = {
   output: "export",

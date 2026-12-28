@@ -4,6 +4,7 @@ import { services } from "@/data/services";
 import { site } from "@/data/site";
 import { work } from "@/data/work";
 import { logoSet } from "@/lib/img";
+import { updated, updatedText } from "@/lib/updated";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
@@ -47,7 +48,9 @@ export default function Footer() {
             </a>
           ))}
         </nav>
-        <p className={styles.fine}>{site.copyright}</p>
+        <p className={styles.fine}>
+          {site.copyright}. Last updated <time dateTime={updated}>{updatedText}</time>.
+        </p>
       </div>
     </footer>
   );

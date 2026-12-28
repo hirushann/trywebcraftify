@@ -4,7 +4,7 @@ import OrderDemo from "./OrderDemo";
 import PlanBand from "./PlanBand";
 import ServiceScreen from "./ServiceScreen";
 import { fitsWithTitle, service, services, type Service } from "@/data/services";
-import { contact, home, site } from "@/data/site";
+import { contact, home, reach, site } from "@/data/site";
 import { photoSet, photoSrc } from "@/lib/img";
 import { crumbs, organizationId } from "@/lib/meta";
 import styles from "./Service.module.css";
@@ -45,7 +45,7 @@ export default function ServicePage({ slug }: { slug: Service["slug"] }) {
                 src={photoSrc("warehouse", 960)}
                 srcSet={photoSet("warehouse")}
                 sizes="(max-width: 1080px) 100vw, 50vw"
-                alt={home.who.photoAlt}
+                alt={home.proof.photoAlt}
                 width={2400}
                 height={1597}
                 fetchPriority="high"
@@ -153,6 +153,7 @@ export default function ServicePage({ slug }: { slug: Service["slug"] }) {
           description: s.meta.description,
           url: `${site.url}/${s.slug}/`,
           provider: { "@type": "Organization", "@id": organizationId, name: site.name, url: `${site.url}/` },
+          areaServed: [{ "@type": "Country", name: reach.country }, ...(reach.worldwide ? ["Worldwide"] : [])],
         }}
       />
       <JsonLd data={crumbs(`/${s.slug}/`, s.name)} />
