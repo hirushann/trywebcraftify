@@ -21,6 +21,8 @@
   --side: 232px;
   /* the menu bar at the bottom of a phone */
   --bar: 58px;
+  /* and the header at its top */
+  --top: 48px;
 }
 *,
 *::before,
@@ -1653,11 +1655,19 @@ pre.plan {
 }
 @media screen and (max-width: 900px) {
   html {
-    /* a field that takes the focus is never left under the menu bar */
+    /* a field that takes the focus is never left under the menu bar or the header */
     scroll-padding-bottom: calc(var(--bar) + 32px);
+    scroll-padding-top: calc(var(--top) + 16px);
   }
+  /* The header is fixed to the top edge, as the menu bar is to the bottom. Safari on an iPhone colours
+     the strip behind the clock from what is fixed there, so that strip is navy, not the colour of the page. */
   .side {
-    padding: 4px 16px;
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 15;
+    height: var(--top);
+    padding: 2px 16px;
+    overflow: visible;
   }
   .side nav,
   .side .foot {
@@ -1671,6 +1681,7 @@ pre.plan {
     font-size: 18px;
   }
   main {
+    padding-top: calc(var(--top) + 24px);
     padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom, 0px) + 40px);
   }
   .tabbar {
@@ -1820,7 +1831,7 @@ pre.plan {
   main {
     padding-left: 16px;
     padding-right: 16px;
-    padding-top: 20px;
+    padding-top: calc(var(--top) + 20px);
   }
   .head {
     margin-bottom: 18px;
