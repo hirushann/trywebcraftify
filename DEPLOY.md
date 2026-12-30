@@ -158,13 +158,13 @@ npm run build
 pm2 restart webcraftify
 ```
 
-### The admin: quotations, invoices, payments, tasks and sent plans
+### The admin: quotations, projects, invoices, payments, tasks and sent plans
 
 The site has a private part at `https://your-domain.com/admin/`. Only you can open it. It keeps everything in a MySQL database. It works on CloudPanel only, because it needs the server; the Cloudflare way in Part B has no admin.
 
 Do these four steps once, after the admin is online (see "Later: put a change online").
 
-**1. Make the database.** In CloudPanel open your site, go to **Databases** and choose **Add Database**. Give it a name, a user name and a password, and keep the three at hand. Use a new, empty database for the admin alone. The admin makes its own tables.
+**1. Make the database.** In CloudPanel open your site, go to **Databases** and choose **Add Database**. Give it a name, a user name and a password, and keep the three at hand. Use a new, empty database for the admin alone. The admin makes its own tables, and when a later version needs a new table it adds it by itself the next time the site starts. Nothing you entered is changed by that.
 
 **2. Tell the site where the database is.** Log in to the server as the site user and run:
 

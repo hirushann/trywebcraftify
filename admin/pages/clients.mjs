@@ -4,6 +4,7 @@ import { all, get, now, run } from "../db.mjs";
 import { clean, html, redirect } from "../http.mjs";
 import { date, invoiceState, money, round } from "../money.mjs";
 import { act, area, badge, csrf, field, missing, page, problems, who } from "../view.mjs";
+import { progress, projectRows } from "./projects.mjs";
 
 const active = "/admin/clients";
 
@@ -121,6 +122,7 @@ export default function clients(on) {
       client.id,
     );
     const todo = all("SELECT * FROM tasks WHERE client_id = ? AND done = 0 ORDER BY due = '', due, id", client.id);
+    const work = projectRows(ctx.today, "WHERE p.client_id = ?", client.id);
     const list = (kind, path) => {
       const rows = papers.filter((d) => d.kind === kind);
       return rows.length
@@ -157,6 +159,7 @@ export default function clients(on) {
       back: [active, "All clients"],
       actions: html`<a class="btn" href="/admin/quotes/new?client=${client.id}">New quotation</a>
         <a class="btn" href="/admin/invoices/new?client=${client.id}">New invoice</a>
+        <a class="btn ghost" href="/admin/projects/new?client=${client.id}">New project</a>
         <a class="btn ghost" href="${active}/${client.id}/edit">Edit</a>`,
       body: html`<div class="card facts">
           <dl>
@@ -167,6 +170,18 @@ export default function clients(on) {
             <div><dt>Added</dt><dd>${date(client.created)}</dd></div>
           </dl>
         </div>
+        <h2>Projects</h2>
+        ${work.length
+          ? html`<ul class="card lines">
+              ${work.map(
+                (p) =>
+                  html`<li>
+                    <a href="/admin/projects/${p.id}">${p.name}</a> ${badge(p.status)}
+                    <small>${progress(p)}${p.deadline ? html` · due ${date(p.deadline)}` : ""}</small>
+                  </li>`,
+              )}
+            </ul>`
+          : html`<p class="empty small">None yet.</p>`}
         <h2>Invoices</h2>
         ${list("invoice", "invoices")}
         <h2>Quotations</h2>
@@ -210,14 +225,14 @@ export default function clients(on) {
   on("POST", "/clients/:id/delete", (ctx) => {
     const client = get("SELECT * FROM clients WHERE id = ?", ctx.ids[0]);
     if (!client) return missing(ctx, "This client");
-    if (get("SELECT COUNT(*) n FROM docs WHERE client_id = ?", client.id).n) {
+    if (get("SELECT COUNT(*) n FROM docs WHERE client_id = ?", client.id).n || get("SELECT COUNT(*) n FROM projects WHERE client_id = ?", client.id).n) {
       return {
         status: 409,
         body: page(ctx, {
           title: "Not deleted",
           active,
           back: [`${active}/${client.id}`, who(client)],
-          body: html`<p class="notice bad" role="alert">${client.name} has quotations or invoices. Delete those first, or keep the client.</p>`,
+          body: html`<p class="notice bad" role="alert">${client.name} has quotations, invoices or projects. Delete those first, or keep the client.</p>`,
         }),
       };
     }

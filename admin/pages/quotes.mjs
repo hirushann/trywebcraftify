@@ -8,6 +8,7 @@ import { nextNumber, numberUsed } from "../numbers.mjs";
 import { quotePaper } from "../paper.mjs";
 import { parseBody, readBodyTexts, schedule, starter } from "../texts.mjs";
 import { act, area, badge, choice, csrf, field, missing, page, problems, who } from "../view.mjs";
+import { projectsFor } from "./projects.mjs";
 
 const active = "/admin/quotes";
 const states = ["draft", "sent", "accepted", "declined"];
@@ -223,6 +224,8 @@ export default function quotes(on) {
         )}`
       : "";
     const missingSetup = !s.business_address || !s.bank_number || !s.prepared_name;
+    const project = doc.project_id ? get("SELECT id, name, status FROM projects WHERE id = ?", doc.project_id) : null;
+    const open = project ? [] : projectsFor(doc);
     return page(ctx, {
       title: `Quotation ${doc.number}`,
       active,
@@ -230,7 +233,8 @@ export default function quotes(on) {
       actions: html`<button type="button" class="btn" data-print>Print or save as PDF</button>
         <a class="btn ghost" href="${active}/${doc.id}/edit">Edit</a>`,
       body: html`<div class="doc">
-        <div class="sheets">${quotePaper(doc, client, s)}</div>
+        <p class="jump"><a href="#paper">See the quotation itself</a></p>
+        <div class="sheets" id="paper">${quotePaper(doc, client, s)}</div>
         <aside class="panel">
           ${missingSetup
             ? html`<p class="notice warn">Your address, your name or your bank details are still empty, so they are missing on this paper. <a href="/admin/settings">Fill them in under Settings</a></p>`
@@ -248,6 +252,23 @@ export default function quotes(on) {
               ${mail ? html`<a class="btn ghost" href="${mail}">Write the email</a>` : ""}
             </div>
             ${mail ? html`<p class="hint">Save the PDF first and attach it to the email yourself.</p>` : ""}
+          </section>
+          <section class="card">
+            <h2>Project ${project ? badge(project.status) : ""}</h2>
+            ${project
+              ? html`<p class="for"><a href="/admin/projects/${project.id}">${project.name}</a></p>
+                  <p class="hint">Its tasks and deadlines are on the project's page.</p>`
+              : html`${doc.status === "accepted"
+                    ? html`<div class="buttons col">${act(ctx, `${active}/${doc.id}/project`, "Start the project", { kind: "" })}</div>
+                        <p class="hint">Makes a project for ${who(client)} with this quotation on it.</p>`
+                    : html`<p class="hint">Once this quotation is accepted, you can start its project here.</p>`}
+                  ${open.length
+                    ? html`<form method="post" action="${active}/${doc.id}/connect" class="stack tight">
+                        ${csrf(ctx)}
+                        ${choice({ label: "Or put it on a project you have", name: "project_id", required: true, wide: true, empty: "Choose a project", options: open.map((p) => [p.id, p.name]) })}
+                        <button type="submit" class="btn ghost">Connect</button>
+                      </form>`
+                    : ""}`}
           </section>
           ${plan.rows.length
             ? html`<section class="card">
@@ -304,7 +325,7 @@ export default function quotes(on) {
     const status = ctx.form.get("status");
     if (!doc || !states.includes(status)) return missing(ctx, "This quotation");
     run("UPDATE docs SET status = ? WHERE id = ?", status, doc.id);
-    return redirect(`${active}/${doc.id}?ok=${status === "sent" ? "sent" : "status"}`);
+    return redirect(`${active}/${doc.id}?ok=${status === "sent" ? "sent" : status === "accepted" && !doc.project_id ? "accepted" : "status"}`);
   });
 
   on("POST", "/quotes/:id/copy", (ctx) => {

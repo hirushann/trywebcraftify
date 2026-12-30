@@ -86,14 +86,14 @@ function read(form, id = 0) {
 }
 
 const line = (item = {}) => html`<tr>
-  <td>
+  <td data-l="Item">
     <input name="item_desc" value="${item.description ?? ""}" maxlength="200" aria-label="Item" placeholder="What it is" />
     <input name="item_detail" value="${item.detail ?? ""}" maxlength="400" aria-label="Details of the item" placeholder="Details, in small print" class="small" />
   </td>
-  <td><input name="item_qty" value="${item.qtyText ?? (item.qty != null ? qty(item.qty) : "")}" inputmode="decimal" maxlength="12" aria-label="Quantity" placeholder="1" class="num" /></td>
-  <td><input name="item_unit" value="${item.unit ?? ""}" maxlength="20" aria-label="Unit" placeholder="Unit" /></td>
-  <td><input name="item_price" value="${item.priceText ?? (item.price != null ? plain(item.price) : "")}" inputmode="decimal" maxlength="20" aria-label="Price" placeholder="0.00" class="num" /></td>
-  <td class="num"><output data-amount>${item.amount != null ? money(item.amount) : ""}</output></td>
+  <td data-l="Quantity"><input name="item_qty" value="${item.qtyText ?? (item.qty != null ? qty(item.qty) : "")}" inputmode="decimal" maxlength="12" aria-label="Quantity" placeholder="1" class="num" /></td>
+  <td data-l="Unit"><input name="item_unit" value="${item.unit ?? ""}" maxlength="20" aria-label="Unit" placeholder="Unit" /></td>
+  <td data-l="Price"><input name="item_price" value="${item.priceText ?? (item.price != null ? plain(item.price) : "")}" inputmode="decimal" maxlength="20" aria-label="Price" placeholder="0.00" class="num" /></td>
+  <td class="num" data-l="Amount"><output data-amount>${item.amount != null ? money(item.amount) : ""}</output></td>
 </tr>`;
 
 function form(ctx, doc, items, errors, action) {
@@ -295,7 +295,8 @@ export default function invoices(on) {
       actions: html`<button type="button" class="btn" data-print>Print or save as PDF</button>
         <a class="btn ghost" href="${active}/${doc.id}/edit">Edit</a>`,
       body: html`<div class="doc">
-        <div class="sheets">${invoicePaper(doc, client, items, doc.paid, s)}</div>
+        <p class="jump"><a href="#paper">See the invoice itself</a></p>
+        <div class="sheets" id="paper">${invoicePaper(doc, client, items, doc.paid, s)}</div>
         <aside class="panel">
           ${!s.business_address ? html`<p class="notice warn">Your address is still empty, so it is missing on this paper. <a href="/admin/settings">Fill it in under Settings</a></p>` : ""}
           <section class="card">

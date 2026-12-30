@@ -9,9 +9,15 @@ const flag = new Int32Array(shared);
 
 const table = "ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci";
 
+const hasColumn = async (c, name, column) =>
+  (await c.query("SELECT 1 FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = ? AND column_name = ?", [name, column]))[0].length > 0;
+const hasRule = async (c, name, rule) =>
+  (await c.query("SELECT 1 FROM information_schema.table_constraints WHERE table_schema = DATABASE() AND table_name = ? AND constraint_name = ?", [name, rule]))[0].length > 0;
+
 /**
  * Each entry runs once, in order. Add a new entry to change the tables; never edit an old one.
- * MySQL cannot undo a table it made, so every statement must be safe to run a second time.
+ * An entry is a list of statements, or a function for changes to tables that already exist.
+ * MySQL cannot undo a table it made, so every step must be safe to run a second time.
  */
 const migrations = [
   [
@@ -122,10 +128,37 @@ const migrations = [
       CONSTRAINT submissions_client_fk FOREIGN KEY (client_id) REFERENCES clients (id) ON DELETE SET NULL
     ) ${table}`,
   ],
+
+  // Projects. A quotation and a task can each belong to one project; the invoices of a
+  // project are the ones made from its quotations.
+  async (c) => {
+    await c.query(`CREATE TABLE IF NOT EXISTS projects (
+      id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      name VARCHAR(255) NOT NULL,
+      client_id INT UNSIGNED NULL,
+      status VARCHAR(16) NOT NULL DEFAULT 'active',
+      started VARCHAR(10) NOT NULL DEFAULT '',
+      deadline VARCHAR(10) NOT NULL DEFAULT '',
+      notes VARCHAR(5000) NOT NULL DEFAULT '',
+      created VARCHAR(32) NOT NULL,
+      KEY projects_client (client_id),
+      CONSTRAINT projects_client_fk FOREIGN KEY (client_id) REFERENCES clients (id)
+    ) ${table}`);
+    for (const name of ["docs", "tasks"]) {
+      if (!(await hasColumn(c, name, "project_id"))) await c.query(`ALTER TABLE ${name} ADD COLUMN project_id INT UNSIGNED NULL, ADD KEY ${name}_project (project_id)`);
+    }
+    // a deleted project lets its quotations go, and takes its tasks with it
+    if (!(await hasRule(c, "docs", "docs_project_fk"))) {
+      await c.query("ALTER TABLE docs ADD CONSTRAINT docs_project_fk FOREIGN KEY (project_id) REFERENCES projects (id) ON DELETE SET NULL");
+    }
+    if (!(await hasRule(c, "tasks", "tasks_project_fk"))) {
+      await c.query("ALTER TABLE tasks ADD CONSTRAINT tasks_project_fk FOREIGN KEY (project_id) REFERENCES projects (id) ON DELETE CASCADE");
+    }
+  },
 ];
 
 /** In the order a backup must be read back in: a table comes after the ones it points to. */
-const tables = ["settings", "clients", "docs", "items", "payments", "tasks", "submissions", "sessions"];
+const tables = ["settings", "clients", "projects", "docs", "items", "payments", "tasks", "submissions", "sessions"];
 
 let conn = null;
 let inside = false; // true between "begin" and "commit" or "rollback"
@@ -135,7 +168,8 @@ async function migrate(c) {
   const [rows] = await c.query("SELECT version FROM schema_version WHERE id = 1");
   const at = rows[0]?.version ?? 0;
   for (let i = at; i < migrations.length; i++) {
-    for (const statement of migrations[i]) await c.query(statement);
+    if (typeof migrations[i] === "function") await migrations[i](c);
+    else for (const statement of migrations[i]) await c.query(statement);
     await c.query("INSERT INTO schema_version (id, version) VALUES (1, ?) ON DUPLICATE KEY UPDATE version = ?", [i + 1, i + 1]);
   }
 }

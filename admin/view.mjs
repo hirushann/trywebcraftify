@@ -4,7 +4,7 @@ import { statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { get } from "./db.mjs";
 import { fontsStamp } from "./fonts.mjs";
-import { html } from "./http.mjs";
+import { html, Safe } from "./http.mjs";
 
 /** Changes whenever the stylesheet or script changes, so the browser never shows an old one. */
 const stamp = ["admin.css", "admin.js"]
@@ -13,7 +13,8 @@ const stamp = ["admin.css", "admin.js"]
   .toString(36);
 
 const head = (title) => html`<meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#12234b" />
     <meta name="robots" content="noindex, nofollow" />
     <title>${title} | WebCraftify admin</title>
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -26,11 +27,38 @@ const menu = [
   ["/admin/submissions", "Submissions"],
   ["/admin/clients", "Clients"],
   ["/admin/quotes", "Quotations"],
+  ["/admin/projects", "Projects"],
   ["/admin/invoices", "Invoices"],
   ["/admin/payments", "Payments"],
   ["/admin/tasks", "Tasks"],
   ["/admin/settings", "Settings"],
 ];
+
+/** On a phone the menu is a bar at the bottom: these four, and "More" for the rest. */
+const tabs = ["/admin/", "/admin/projects", "/admin/tasks", "/admin/invoices"];
+
+/**
+ * On a phone a wide table is shown as a list, each value under the name of its column.
+ * This writes that name on every cell, taken from the table's own head, so no page has to.
+ */
+function labelled(text) {
+  return text.replace(/<div class="card table">[\s\S]*?<\/table>/g, (block) => {
+    const heads = [...block.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)].map((m) => (m[0].includes('class="sr"') ? "" : m[1].replace(/<[^>]*>/g, "").trim().replace(/"/g, "&quot;")));
+    const [top, ...rows] = block.split(/(?=<tr\b)/);
+    return (
+      top +
+      rows
+        .map((row) => {
+          let i = 0;
+          return row.replace(/<td\b/g, () => {
+            const name = heads[i++];
+            return name ? `<td data-l="${name}"` : "<td";
+          });
+        })
+        .join("")
+    );
+  });
+}
 
 const said = {
   saved: "Saved.",
@@ -38,6 +66,10 @@ const said = {
   deleted: "Deleted.",
   sent: "Marked as sent.",
   status: "Status changed.",
+  accepted: "Marked as accepted. You can start the project for it now.",
+  project: "The project is started. Give it a deadline and add its tasks.",
+  connected: "Connected.",
+  removed: "Taken off the project. The quotation itself is kept.",
   paid: "Payment added.",
   unpaid: "Payment removed.",
   invoice: "This invoice was made from the quotation. Check it, then mark it as sent.",
@@ -57,6 +89,10 @@ export function page(ctx, { title, active, actions = "", body, back = null }) {
   const due = get("SELECT COUNT(*) n FROM tasks WHERE done = 0 AND due <> '' AND due <= ?", ctx.today).n;
   const counts = { "/admin/submissions": fresh, "/admin/tasks": due };
   const note = said[ctx.url.searchParams.get("ok")];
+  const count = (href) => (counts[href] ? html` <b class="count">${counts[href]}<span class="sr"> waiting</span></b>` : "");
+  const rest = menu.filter(([href]) => !tabs.includes(href));
+  const waiting = rest.reduce((sum, [href]) => sum + (counts[href] || 0), 0);
+  const inner = body instanceof Safe ? new Safe(labelled(body.text)) : body;
   return html`<html lang="en">
   <head>
     ${head(title)}
@@ -88,8 +124,31 @@ export function page(ctx, { title, active, actions = "", body, back = null }) {
         <h1>${title}</h1>
         ${actions ? html`<div class="actions">${actions}</div>` : ""}
       </div>
-      ${note ? html`<p class="notice good" role="status">${note}</p>` : ""} ${body}
+      ${note ? html`<p class="notice good" role="status">${note}</p>` : ""} ${inner}
     </main>
+    <nav class="tabbar" aria-label="Admin menu">
+      <ul>
+        ${menu
+          .filter(([href]) => tabs.includes(href))
+          .map(([href, label]) => html`<li><a href="${href}" ${href === active ? html`aria-current="page"` : ""}>${label}${count(href)}</a></li>`)}
+        <li>
+          <details data-drawer>
+            <summary class="${rest.some(([href]) => href === active) ? "here" : ""}"
+              >More${waiting ? html` <b class="count">${waiting}<span class="sr"> waiting</span></b>` : ""}</summary
+            >
+            <div class="drawer">
+              <ul>
+                ${rest.map(([href, label]) => html`<li><a href="${href}" ${href === active ? html`aria-current="page"` : ""}>${label}${count(href)}</a></li>`)}
+                <li><a href="/" target="_blank" rel="noopener">Open the site</a></li>
+                <li>
+                  <form method="post" action="/admin/logout">${csrf(ctx)}<button type="submit">Sign out</button></form>
+                </li>
+              </ul>
+            </div>
+          </details>
+        </li>
+      </ul>
+    </nav>
   </body>
 </html>`;
 }

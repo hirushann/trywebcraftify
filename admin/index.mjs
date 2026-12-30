@@ -14,6 +14,7 @@ import overview from "./pages/overview.mjs";
 import submissions from "./pages/submissions.mjs";
 import clients from "./pages/clients.mjs";
 import quotes from "./pages/quotes.mjs";
+import projects from "./pages/projects.mjs";
 import invoices from "./pages/invoices.mjs";
 import payments from "./pages/payments.mjs";
 import tasks from "./pages/tasks.mjs";
@@ -23,7 +24,7 @@ const routes = [];
 /** `/invoices/:id/edit` → a page. Every `:id` is a number and arrives in `ctx.ids`. */
 const on = (method, pattern, fn) =>
   routes.push({ method, test: new RegExp("^/admin" + pattern.replace(/:id/g, "(\\d{1,12})").replace(/\/$/, "") + "/?$"), fn });
-for (const add of [overview, submissions, clients, quotes, invoices, payments, tasks, settings]) add(on);
+for (const add of [overview, submissions, clients, quotes, projects, invoices, payments, tasks, settings]) add(on);
 
 const assets = {
   "fonts.css": "text/css; charset=utf-8",

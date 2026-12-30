@@ -7,6 +7,15 @@ for (const form of document.querySelectorAll("form[data-confirm]")) {
   });
 }
 
+// the "More" drawer of the phone menu closes with Escape
+for (const drawer of document.querySelectorAll("details[data-drawer]")) {
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !drawer.open) return;
+    drawer.open = false;
+    drawer.querySelector("summary").focus();
+  });
+}
+
 for (const button of document.querySelectorAll("[data-print]")) {
   button.addEventListener("click", () => window.print());
 }

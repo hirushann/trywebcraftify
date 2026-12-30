@@ -105,11 +105,12 @@ Everything in the demo and on the example screens is example data. Keep the word
 
 ## The admin
 
-Quotations, invoices, payments, tasks and the plans that visitors send are not in these files. They live in the private admin at `/admin/` and are kept in a MySQL database on the server. See `DEPLOY.md`, "The admin".
+Quotations, projects, invoices, payments, tasks and the plans that visitors send are not in these files. They live in the private admin at `/admin/` and are kept in a MySQL database on the server. See `DEPLOY.md`, "The admin".
 
 - The words of the send box under "Your plan is ready" are in `src/data/plan.ts`, under `here`.
 - What the Privacy page says about a sent plan is in `src/app/privacy/page.tsx`. It promises that you delete a plan when the visitor asks; the Delete button is on the plan's page in the admin.
 - What a new quotation starts with is in `admin/texts.mjs`, under `starter`.
+- A project starts from an accepted quotation (the button "Start the project" on the quotation's page) or on its own under Projects. A quotation can be put on a project later, from either page. Tasks are added on the project's page, each with its own deadline.
 
 ## 5. Putting it online
 

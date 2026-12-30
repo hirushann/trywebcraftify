@@ -5,6 +5,7 @@ import { html } from "../http.mjs";
 import { date, money, round } from "../money.mjs";
 import { badge, page, who } from "../view.mjs";
 import { amounts, byCurrency, received, waiting } from "./payments.mjs";
+import { progress, projectRows } from "./projects.mjs";
 import { fresh } from "./submissions.mjs";
 import { openTasks, taskLine } from "./tasks.mjs";
 
@@ -16,6 +17,7 @@ export default function overview(on) {
     const todo = openTasks(8);
     const count = all("SELECT COUNT(*) n FROM tasks WHERE done = 0")[0].n;
     const plans = fresh(5);
+    const running = projectRows(ctx.today, "WHERE p.status = 'active'");
     const out = all(
       `SELECT d.*, c.name, c.company FROM docs d JOIN clients c ON c.id = d.client_id
        WHERE d.kind = 'quote' AND d.status = 'sent' ORDER BY d.due = '', d.due LIMIT 8`,
@@ -56,6 +58,20 @@ export default function overview(on) {
                   )}
                 </ul>`
               : html`<p class="empty small">None waiting for an answer.</p>`}
+
+            <h2>Running projects <span class="n">${running.length}</span></h2>
+            ${running.length
+              ? html`<ul class="card lines">
+                  ${running.slice(0, 8).map(
+                    (p) =>
+                      html`<li>
+                        <a href="/admin/projects/${p.id}">${p.name}</a>
+                        <small>${progress(p)}${p.deadline ? html` · due ${date(p.deadline)}${p.deadline < ctx.today ? html` <span class="late">passed</span>` : ""}` : ""}</small>
+                      </li>`,
+                  )}
+                </ul>
+                ${running.length > 8 ? html`<p class="more"><a href="/admin/projects">All ${running.length} running projects</a></p>` : ""}`
+              : html`<p class="empty small">None running. <a href="/admin/projects/new">Start a project</a></p>`}
           </section>
           <section>
             <h2>To do <span class="n">${count}</span></h2>
