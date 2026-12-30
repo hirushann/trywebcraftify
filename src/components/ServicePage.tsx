@@ -3,7 +3,7 @@ import JsonLd from "./JsonLd";
 import OrderDemo from "./OrderDemo";
 import PlanBand from "./PlanBand";
 import ServiceScreen from "./ServiceScreen";
-import { fitsWithTitle, service, services, type Service } from "@/data/services";
+import { service, services, type Service } from "@/data/services";
 import { contact, home, reach, site } from "@/data/site";
 import { photoSet, photoSrc } from "@/lib/img";
 import { crumbs, organizationId } from "@/lib/meta";
@@ -13,7 +13,8 @@ const six = services.filter((s) => s.slug !== "agencies");
 
 export default function ServicePage({ slug }: { slug: Service["slug"] }) {
   const s = service(slug);
-  const plan = `/?pick=${s.pick}#plan`;
+  // the answer travels after the #, so this stays one address for search engines: the home page
+  const plan = `/#plan-${s.pick}`;
 
   return (
     <>
@@ -66,7 +67,7 @@ export default function ServicePage({ slug }: { slug: Service["slug"] }) {
             </ul>
           </div>
           <div>
-            <h2 className={styles.title}>It fits when</h2>
+            <h2 className={styles.title}>{s.fitsTitle}</h2>
             <ul className={styles.lines}>
               {s.fits.map((f) => (
                 <li key={f}>{f}</li>
@@ -103,7 +104,7 @@ export default function ServicePage({ slug }: { slug: Service["slug"] }) {
       {slug === "erp" && (
         <section className="sec mist">
           <div className="wrap">
-            <h2 className={styles.title}>{home.demo.title}</h2>
+            <h2 className={styles.title}>Try it: {home.demo.title.toLowerCase()}</h2>
             <p className="lead">{home.demo.caption}</p>
             <div className={styles.demo}>
               <OrderDemo title="Working demo" hint="Try it. All figures are example data." />
@@ -114,7 +115,7 @@ export default function ServicePage({ slug }: { slug: Service["slug"] }) {
 
       <section className={`sec ${slug === "erp" ? "" : "ruled"}`}>
         <div className="wrap">
-          <h2 className={styles.title}>{fitsWithTitle}</h2>
+          <h2 className={styles.title}>{s.withTitle}</h2>
           <p className="lead">{s.fitsWith}</p>
           <ul className={styles.six}>
             {six.map((o) => (
@@ -130,7 +131,7 @@ export default function ServicePage({ slug }: { slug: Service["slug"] }) {
 
       <section className="sec mist">
         <div className={`wrap ${styles.about}`}>
-          <h2 className={styles.title}>Honest answers</h2>
+          <h2 className={styles.title}>{s.answersTitle}</h2>
           <dl className={styles.answers}>
             {s.answers.map((a) => (
               <div key={a.q}>
@@ -142,7 +143,7 @@ export default function ServicePage({ slug }: { slug: Service["slug"] }) {
         </div>
       </section>
 
-      <PlanBand title="See what we would build first." text="Two questions, one minute. Your first answer is already chosen." href={plan} />
+      <PlanBand title={s.planTitle} text="Two questions, one minute. Your first answer is already chosen." href={plan} />
 
       <JsonLd
         data={{

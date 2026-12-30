@@ -48,7 +48,10 @@ export default function Builder() {
 
   // a service page can send the visitor here with one problem already ticked
   useEffect(() => {
-    const pick = new URLSearchParams(window.location.search).get("pick");
+    // "/#plan-<problem>"; "/?pick=<problem>" is the older form and still works
+    const pick = window.location.hash.startsWith("#plan-")
+      ? window.location.hash.slice(6)
+      : new URLSearchParams(window.location.search).get("pick");
     if (!pick || !problems.some((p) => p.id === pick)) return;
     const id = requestAnimationFrame(() => {
       setPicked([pick]);
@@ -209,6 +212,10 @@ export default function Builder() {
     <section id="plan" tabIndex={-1} className={`sec navy ${styles.plan}`}>
       {/* the old name of this section, so links to it still arrive here */}
       <span id="build" className={styles.old} />
+      {/* where the service pages land: one mark for each problem they can tick */}
+      {problems.map((p) => (
+        <span key={p.id} id={`plan-${p.id}`} className={styles.old} />
+      ))}
       <div className="wrap">
         <h2>{words.title}</h2>
         <p className="lead">{words.intro}</p>

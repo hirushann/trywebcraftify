@@ -14,6 +14,8 @@ export type Service = {
   intro: string;
   makesTitle: string;
   makes: string[];
+  /** The heading above "fits". Each page has its own headings, so no two pages share one. */
+  fitsTitle: string;
   /** Three situations in which this service is the right one. */
   fits: string[];
   /** One line for the list of services on Home. */
@@ -24,8 +26,12 @@ export type Service = {
     parts: { title: string; text: string[]; link?: { text: string; href: string; label: string } }[];
   };
   /** How this service fits with the others. */
+  withTitle: string;
   fitsWith: string;
+  answersTitle: string;
   answers: { q: string; a: string }[];
+  /** The heading of the band at the foot of the page that leads to Get your plan. */
+  planTitle: string;
   /** The problem that is already ticked in Get your plan. */
   pick: string;
   meta: { title: string; description: string };
@@ -49,6 +55,7 @@ export const services: Service[] = [
       "Point of sale",
       "Connections between systems you already use",
     ],
+    fitsTitle: "Custom software fits when",
     fits: [
       "The same work comes back every day and follows rules.",
       "A spreadsheet has quietly become the system, and it is starting to break.",
@@ -81,18 +88,21 @@ export const services: Service[] = [
         },
       ],
     },
+    withTitle: "How custom software fits with the rest",
     fitsWith:
       "Orders come in from your website or your shop. The software carries them into your records, so nobody types them over.",
+    answersTitle: "Honest answers about custom software",
     answers: [
       { q: "Do we have to wait until it is all finished?", a: "No. You see something working early, and we build on from there." },
       { q: "Who owns the data?", a: "You own your data." },
       { q: "We already use other systems.", a: "Keep the ones that work. We can connect to the systems you already use." },
     ],
+    planTitle: "See what software we would build first.",
     pick: "spreadsheets",
     meta: {
       title: "Custom software development for your business",
       description:
-        "Custom software built around the way you work: internal tools, booking and order systems, customer portals, dashboards and point of sale, in Next.js and Laravel.",
+        "Custom software built around the way you work: internal tools, booking and order systems, customer portals, dashboards and point of sale.",
     },
   },
   {
@@ -114,6 +124,7 @@ export const services: Service[] = [
       "Reports",
       "A history of changes",
     ],
+    fitsTitle: "An ERP system fits when",
     fits: [
       "Sales, stock and finance each keep their own numbers, and the numbers differ.",
       "The same figure is typed in more than once.",
@@ -147,18 +158,21 @@ export const services: Service[] = [
         },
       ],
     },
+    withTitle: "How ERP fits with the rest",
     fitsWith:
       "A sale made at the counter or online lowers the stock and shows up in finance. Reports are built on the same records.",
+    answersTitle: "Honest answers about ERP",
     answers: [
       { q: "Do we have to change everything at once?", a: "No. Start with one department, add the next when it runs." },
       { q: "Can everyone see everything?", a: "No. Roles and permissions decide who sees and changes what." },
       { q: "Who changed this figure?", a: "The history of changes shows it." },
     ],
+    planTitle: "See which part of an ERP we would build first.",
     pick: "type-twice",
     meta: {
       title: "ERP systems for businesses in Sri Lanka",
       description:
-        "One ERP system for sales, purchasing, stock, finance and people, with roles, reports and a history of changes. Start with one department and grow from there.",
+        "One ERP system for sales, purchasing, stock, finance and people, with roles, reports and a history of changes. Start with one department.",
     },
   },
   {
@@ -178,6 +192,7 @@ export const services: Service[] = [
       "Easy to edit",
       "Ready for Google",
     ],
+    fitsTitle: "A new website fits when",
     fits: [
       "Your site started as a template, and it looks like one.",
       "It is slow on a phone with a weak connection.",
@@ -211,13 +226,16 @@ export const services: Service[] = [
         },
       ],
     },
+    withTitle: "How a website fits with the rest",
     fitsWith:
       "Marketing brings people to your website. From there they go on to your shop, or their request lands in your system.",
+    answersTitle: "Honest answers about websites",
     answers: [
       { q: "WordPress or Next.js?", a: "WordPress when there is a lot of content you want to edit yourself. Next.js when speed and design matter most." },
       { q: "Can we change the text ourselves?", a: "Yes. The site is made to be easy to edit." },
       { q: "Will we be first on Google?", a: "The site will be ready for Google. Nobody can honestly promise you a position." },
     ],
+    planTitle: "See what we would build first for your website.",
     pick: "old-website",
     meta: {
       title: "Website design in Next.js and WordPress",
@@ -233,7 +251,7 @@ export const services: Service[] = [
     question: "People look, but they don't buy.",
     intro:
       "Often something is in the way: a slow page, an unclear price, a long checkout. We build and redesign Shopify stores, and we clear the path from product to payment.",
-    makesTitle: "What we make",
+    makesTitle: "What we make in Shopify",
     makes: [
       "New Shopify stores",
       "Redesigns of the store you have",
@@ -242,6 +260,7 @@ export const services: Service[] = [
       "Payments and delivery set up",
       "A connection with your stock",
     ],
+    fitsTitle: "Our Shopify work fits when",
     fits: [
       "You want to sell online and have no store yet.",
       "You have a Shopify store, and visitors leave before they pay.",
@@ -275,18 +294,21 @@ export const services: Service[] = [
         },
       ],
     },
+    withTitle: "How a Shopify store fits with the rest",
     fitsWith:
       "Visitors come in through your website and your marketing. Their orders go on to stock, finance and reports.",
+    answersTitle: "Honest answers about Shopify stores",
     answers: [
       { q: "We already have a store.", a: "Then we can redesign it. You do not have to start again." },
       { q: "Our products are in a spreadsheet.", a: "We import them into the store." },
       { q: "Will it know what is really in stock?", a: "We can connect the store to your stock." },
     ],
+    planTitle: "See what we would build first for your store.",
     pick: "sell-online",
     meta: {
       title: "Shopify store design and development",
       description:
-        "New Shopify stores and redesigns: our own themes, product import, payments and delivery set up, and a connection with your stock, so the way to payment is clear.",
+        "New Shopify stores and redesigns of the store you have: our own themes, product import, payments and delivery set up, and a link with your stock.",
     },
   },
   {
@@ -305,6 +327,7 @@ export const services: Service[] = [
       "Content",
       "A monthly report in plain language",
     ],
+    fitsTitle: "Marketing fits when",
     fits: [
       "The website is good, but few people find it.",
       "You pay for ads and cannot tell what they bring.",
@@ -337,13 +360,16 @@ export const services: Service[] = [
         },
       ],
     },
+    withTitle: "How marketing fits with the rest",
     fitsWith:
       "Marketing brings people to your website and your shop. Reports show what came of it.",
+    answersTitle: "Honest answers about marketing",
     answers: [
       { q: "Will you get us to the top of Google?", a: "We make no promises about rankings. Nobody controls them." },
       { q: "How do we know what it does?", a: "You get a monthly report in plain language." },
       { q: "Do we have to write everything?", a: "No. Content is part of the work. You tell us what is true about your business." },
     ],
+    planTitle: "See what we would do first in your marketing.",
     pick: "nobody-finds",
     meta: {
       title: "Digital marketing: SEO, ads and content",
@@ -359,7 +385,7 @@ export const services: Service[] = [
     question: "Our last post was months ago. Who has time?",
     intro:
       "You have a business to run, so posting keeps slipping. With social media management we take it over: we plan it with you, make the posts, publish them and tell you every month what happened.",
-    makesTitle: "What we do",
+    makesTitle: "What we do on social media",
     makes: [
       "A posting plan",
       "Posts written and designed",
@@ -367,6 +393,7 @@ export const services: Service[] = [
       "Content that matches your website and shop",
       "A monthly report in plain language",
     ],
+    fitsTitle: "Social media management fits when",
     fits: [
       "Your pages exist, but the last post is old.",
       "Posting falls to whoever has a spare minute.",
@@ -400,13 +427,16 @@ export const services: Service[] = [
         },
       ],
     },
+    withTitle: "How social media fits with the rest",
     fitsWith:
       "Posts bring people to your website and your shop. It works on its own, or together with SEO and ads.",
+    answersTitle: "Honest answers about social media",
     answers: [
       { q: "Will we get more followers?", a: "We make no promises about numbers. Nobody controls them." },
       { q: "What do you need from us?", a: "The facts: what is new, what you sell and what is true about your business." },
       { q: "How do we know what it does?", a: "You get a monthly report in plain language." },
     ],
+    planTitle: "See what we would do first on your social media.",
     pick: "quiet-social",
     meta: {
       title: "Social media management for businesses",
@@ -430,6 +460,7 @@ export const services: Service[] = [
       "Your tools and way of working",
       "An NDA is fine",
     ],
+    fitsTitle: "White-label development fits when",
     fits: [
       "You sold a project your team cannot build alone.",
       "Your developers are full and the deadline stays where it is.",
@@ -462,13 +493,16 @@ export const services: Service[] = [
         },
       ],
     },
+    withTitle: "How it fits with your project",
     fitsWith:
       "Hand us the part your team does not do: a store, a site, a system. It joins the rest of your project.",
+    answersTitle: "Honest answers for agencies",
     answers: [
       { q: "Will our client know about you?", a: "We work under your name." },
       { q: "Who do we talk to?", a: "Directly to the developers who build it." },
       { q: "We have our own designer.", a: "Good. We build your design, or ours if you prefer." },
     ],
+    planTitle: "See what we would build first for your agency.",
     pick: "too-much-work",
     meta: {
       title: "White-label development for agencies",
@@ -479,7 +513,6 @@ export const services: Service[] = [
 ];
 
 /** The title above "fitsWith" on every service page. */
-export const fitsWithTitle = "How it fits with the rest";
 
 /** "Custom software" becomes "See custom software"; names such as ERP and Shopify keep their capital. */
 export const seeLabel = (s: Pick<Service, "slug" | "name">) =>

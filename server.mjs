@@ -4,6 +4,7 @@
 //   PORT  the port to listen on (default 3011)
 //   HOST  the address to listen on (default 127.0.0.1, where the host's proxy reaches it)
 
+import { createHash } from "node:crypto";
 import { createServer } from "node:http";
 import { existsSync, readFileSync } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
@@ -38,7 +39,16 @@ const text = new Set([".html", ".css", ".js", ".json", ".txt", ".xml", ".svg"]);
 
 // public/_headers holds the "do not index" line while the site is not live.
 // The same file decides it here, so going live is one change for every host.
-const extra = {};
+// Every answer also says how much of the address other sites may see when a visitor follows a link:
+// the domain only, and nothing at all over plain HTTP. (The admin sends its own, stricter line.)
+const extra = {
+  // browsers that have been here once come back over HTTPS only, for a year. This name only: no "includeSubDomains",
+  // so other names under the domain are not touched. A browser takes this line over HTTPS only, so it does nothing on a local run.
+  "strict-transport-security": "max-age=31536000",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  // a file that is not a page (an image, a script, the sitemap) loads nothing when it is opened by itself
+  "content-security-policy": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'",
+};
 try {
   let all = false;
   for (const line of readFileSync(join(root, "_headers"), "utf8").split("\n")) {
@@ -62,6 +72,40 @@ function pack(file, body, modified, how) {
   const out = how === "br" ? brotliCompressSync(body) : gzipSync(body);
   packed.set(key, { modified, body: out });
   return out;
+}
+
+/**
+ * What a page may load: files from this site only, and the scripts that are written into the page itself.
+ * Each of those is named by its fingerprint, so a script that someone slips into the page does not run.
+ * Styles in the page are allowed as they are: the pages carry their own CSS and a few style attributes.
+ * Worked out once per file.
+ */
+const allowed = new Map();
+async function policy(file, modified) {
+  const have = allowed.get(file);
+  if (have && have.modified === modified) return have.policy;
+  const html = await readFile(file, "utf8");
+  const prints = new Set();
+  for (const [, attrs, code] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+    // a script with an address is one of our own files; JSON in a script tag is data and never runs
+    if (/\ssrc=/.test(attrs) || /\stype="application\/(ld\+)?json"/.test(attrs)) continue;
+    prints.add(`'sha256-${createHash("sha256").update(code).digest("base64")}'`);
+  }
+  const made = [
+    "default-src 'none'",
+    ["script-src 'self'", ...prints].join(" "),
+    "style-src 'self' 'unsafe-inline'",
+    // "data:" is for the small marks the CSS draws itself, such as the tick in a ticked box
+    "img-src 'self' data:",
+    "font-src 'self'",
+    "connect-src 'self'",
+    "manifest-src 'self'",
+    "form-action 'self'",
+    "base-uri 'none'",
+    "frame-ancestors 'self'",
+  ].join("; ");
+  allowed.set(file, { modified, policy: made });
+  return made;
 }
 
 async function find(path) {
@@ -131,6 +175,7 @@ const server = createServer(async (req, res) => {
       ...extra,
     };
     if (text.has(ext)) headers.vary = "Accept-Encoding";
+    if (ext === ".html") headers["content-security-policy"] = await policy(file, modified);
 
     if (status === 200 && req.headers["if-modified-since"] === modified) {
       res.writeHead(304, headers);
