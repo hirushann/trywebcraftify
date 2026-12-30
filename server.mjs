@@ -75,8 +75,18 @@ async function find(path) {
   }
 }
 
+// The private admin and the address that takes in a sent plan live in ./admin.
+// If they cannot start, the site itself still runs.
+let admin = null;
+try {
+  admin = (await import("./admin/index.mjs")).handle;
+} catch (error) {
+  console.error("The admin did not start. The site runs without it.", error);
+}
+
 const server = createServer(async (req, res) => {
   try {
+    if (admin && (await admin(req, res))) return;
     if (req.method !== "GET" && req.method !== "HEAD") {
       res.writeHead(405, { allow: "GET, HEAD" });
       return res.end();

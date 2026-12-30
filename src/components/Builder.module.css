@@ -233,6 +233,65 @@
   font-size: 18px;
 }
 
+/* the third way to send: from the page itself */
+.here {
+  max-width: 34em;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+.here label {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--white);
+  font-weight: 600;
+}
+.hereRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.hereRow input {
+  flex: 1 1 240px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 0 16px;
+  border: 1px solid var(--white);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+.hereRow input::placeholder {
+  color: #5d6a86;
+}
+.hereRow :global(.btn) {
+  min-height: 54px;
+  flex: 0 1 auto;
+}
+.hereRow :global(.btn):disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.ready .kept {
+  margin-top: 12px;
+  font-size: 15px;
+}
+.kept a {
+  color: inherit;
+}
+.ready .sent {
+  color: var(--white);
+  font-weight: 600;
+}
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
 .nav {
   display: flex;
   align-items: center;
@@ -427,6 +486,7 @@
     display: block;
   }
   .send :global(.btn),
+  .hereRow :global(.btn),
   .nav :global(.btn) {
     flex: 1 1 150px;
   }

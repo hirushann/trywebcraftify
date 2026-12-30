@@ -44,7 +44,7 @@ export default function ContactPage() {
           )}
         </div>
       </section>
-      <PlanBand title="Not sure what to ask for?" text="Answer two questions and see what we would build first. Nothing is stored." whatsapp={false} />
+      <PlanBand title="Not sure what to ask for?" text="Answer five short questions and see what we would build first. Nothing is stored until you send it." whatsapp={false} />
       <JsonLd data={crumbs("/contact/", "Contact")} />
     </>
   );

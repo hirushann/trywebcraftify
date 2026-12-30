@@ -103,6 +103,14 @@ Three places are empty on purpose and stay hidden until you fill them:
 
 Everything in the demo and on the example screens is example data. Keep the words "example" on them, and do not put a real client there.
 
+## The admin
+
+Quotations, invoices, payments, tasks and the plans that visitors send are not in these files. They live in the private admin at `/admin/` and are kept in a MySQL database on the server. See `DEPLOY.md`, "The admin".
+
+- The words of the send box under "Your plan is ready" are in `src/data/plan.ts`, under `here`.
+- What the Privacy page says about a sent plan is in `src/app/privacy/page.tsx`. It promises that you delete a plan when the visitor asks; the Delete button is on the plan's page in the admin.
+- What a new quotation starts with is in `admin/texts.mjs`, under `starter`.
+
 ## 5. Putting it online
 
 The steps are in `DEPLOY.md`: Part A for CloudPanel (Node.js app on port 3011), Part B for Cloudflare.

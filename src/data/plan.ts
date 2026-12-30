@@ -71,7 +71,7 @@ export const timing = ["As soon as possible", "In the next few months", "No date
 
 export const plan = {
   title: "Get your plan",
-  intro: "Five short questions, one at a time. Your plan writes itself while you answer. Nothing is stored.",
+  intro: "Five short questions, one at a time. Your plan writes itself while you answer. Nothing is stored until you send it.",
   /** "Question 2 of 5" */
   count: (n: number, of: number) => `Question ${n} of ${of}`,
   q1: "What do you run?",
@@ -105,6 +105,19 @@ export const plan = {
   optional: "optional",
   whatsapp: "Send on WhatsApp",
   email: "Send by email",
+  /** The third way to send: from the page itself, straight to us. Only this way keeps anything. */
+  here: {
+    title: "Or leave it here, and we get back to you.",
+    field: "Your email or WhatsApp number",
+    button: "Send my plan",
+    busy: "Sending",
+    sent: (to: string) => `Your plan is with us. We answer you at ${to}.`,
+    bad: "Write an email address or a phone number, so we can answer you.",
+    failed: "That did not go through. Please use WhatsApp or email above.",
+    tooMany: "Too many plans were sent from here just now. Please use WhatsApp or email above.",
+    kept: "We keep the plan and this address or number, so we can answer you.",
+    privacy: "How we handle it",
+  },
   copy: "Copy my plan",
   copied: "Copied. Paste it into a message to us.",
   copyFailed: "Copying is blocked here. Select the text below and copy it.",

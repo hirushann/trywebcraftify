@@ -13,7 +13,8 @@ const QUESTIONS = 5;
 
 /**
  * Get your plan: five questions, one at a time, and a paper beside them that writes itself.
- * Nothing is stored. Without scripts all questions stand under each other as one plain form.
+ * Nothing is stored unless the visitor sends the plan from the page itself. Without scripts all
+ * questions stand under each other as one plain form.
  */
 export default function Builder() {
   const { business, asked } = useVisit();
@@ -25,6 +26,11 @@ export default function Builder() {
   const [fields, setFields] = useState({ name: "", company: "", about: "" });
   const [note, setNote] = useState("");
   const [fallback, setFallback] = useState("");
+  /** Sending from the page itself: where to answer, and how far the sending is. */
+  const [reachAt, setReachAt] = useState("");
+  const [sending, setSending] = useState<"" | "busy" | "sent">("");
+  /** A field people never see. Only a program fills it in, and then nothing is kept. */
+  const trap = useRef<HTMLInputElement>(null);
 
   const stage = useRef<HTMLDivElement>(null);
   /** true once the visitor has moved between questions: only then does a question take the focus. */
@@ -96,6 +102,7 @@ export default function Builder() {
     clearTimeout(timer.current);
     setNote("");
     setFallback("");
+    setSending((s) => (s === "sent" ? "" : s));
     // a plan with nothing on it is not a plan: back to the first question
     if (to >= QUESTIONS && !plan.length) {
       setBack(true);
@@ -125,6 +132,41 @@ export default function Builder() {
     if (plan.length) return;
     e.preventDefault();
     setNote(words.chooseFirst);
+  };
+
+  /** The third way: the plan goes from this page to our own server. Only then is anything kept. */
+  const sendHere = async () => {
+    setFallback("");
+    if (!plan.length) return setNote(words.chooseFirst);
+    const to = reachAt.trim();
+    const mail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to);
+    const phone = /^[+()\d\s.-]+$/.test(to) && to.replace(/\D/g, "").length >= 7;
+    if (!mail && !phone) return setNote(words.here.bad);
+    setNote("");
+    setSending("busy");
+    try {
+      const res = await fetch("/api/plan", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          contact: to,
+          name: fields.name,
+          company: fields.company,
+          about: fields.about,
+          business: shop?.label ?? "",
+          problems: problems.filter((p) => picked.includes(p.id)).map((p) => p.label),
+          today: have,
+          timing: when,
+          plan: text,
+          website: trap.current?.value ?? "",
+        }),
+      });
+      if (res.ok) return setSending("sent");
+      setNote(res.status === 422 ? words.here.bad : res.status === 429 ? words.here.tooMany : words.here.failed);
+    } catch {
+      setNote(words.here.failed);
+    }
+    setSending("");
   };
 
   const copy = async (e: React.MouseEvent) => {
@@ -311,6 +353,37 @@ export default function Builder() {
                 {fallback && (
                   <textarea className={styles.fallback} readOnly value={fallback} rows={10} aria-label="Your plan" onFocus={(e) => e.target.select()} />
                 )}
+                <div className={styles.here}>
+                  {sending === "sent" ? (
+                    <p className={styles.sent} role="status">
+                      {words.here.sent(reachAt.trim())}
+                    </p>
+                  ) : (
+                    <>
+                      <label htmlFor="plan-reach">{words.here.title}</label>
+                      <div className={styles.hereRow}>
+                        <input
+                          id="plan-reach"
+                          type="text"
+                          inputMode="email"
+                          autoComplete="email"
+                          maxLength={120}
+                          placeholder={words.here.field}
+                          value={reachAt}
+                          onChange={(e) => setReachAt(e.target.value)}
+                          onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), sendHere())}
+                        />
+                        <button type="button" className="btn ghost" disabled={sending === "busy"} onClick={sendHere}>
+                          {sending === "busy" ? words.here.busy : words.here.button}
+                        </button>
+                      </div>
+                      <p className={styles.kept}>
+                        {words.here.kept} <a href="/privacy/">{words.here.privacy}</a>
+                      </p>
+                      <input ref={trap} type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className={styles.trap} />
+                    </>
+                  )}
+                </div>
               </div>
             </div>
 
