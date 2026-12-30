@@ -122,7 +122,7 @@ function Websites() {
       </div>
       <div className={styles.pic}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/wc/warehouse-960.webp" alt="" width={960} height={639} loading="lazy" decoding="async" />
+        <img src="/wc/warehouse-960.webp" alt="Boxes on high shelves in a warehouse" width={960} height={639} loading="lazy" decoding="async" />
         <p>Room for your stock, from one pallet up.</p>
       </div>
       <div className={styles.cols}>

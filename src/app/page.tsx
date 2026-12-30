@@ -28,7 +28,7 @@ export default function Home() {
         <div className={styles.photo}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={photoSrc("colombo")}
+            src={photoSrc("colombo", 960)}
             srcSet={photoSet("colombo")}
             sizes="(max-width: 760px) 130vw, 128vw"
             alt="The skyline of Colombo on a clear day"

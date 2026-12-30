@@ -87,7 +87,7 @@ export default function Header({ hasProducts, hasWork }: { hasProducts: boolean;
         <div className={styles.menuTop}>
           <div className={`wrap ${styles.bar}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className={styles.menuLogo} src="/wc/logo.webp" srcSet={logoSet("/wc/logo.webp")} sizes="148px" alt="" width={862} height={197} loading="lazy" />
+          <img className={styles.menuLogo} src="/wc/logo.webp" srcSet={logoSet("/wc/logo.webp")} sizes="148px" alt="WebCraftify" width={862} height={197} loading="lazy" />
           <button type="button" onClick={closeMenu} className={`btn line ${styles.close}`}>
             Close
           </button>

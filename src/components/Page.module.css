@@ -28,6 +28,11 @@
   color: var(--navy);
   text-decoration: none;
 }
+/* a taller area to press, without moving anything */
+.reach a {
+  padding-block: 8px;
+  margin-block: -8px;
+}
 .reach a:hover {
   color: var(--orange-deep);
 }
@@ -37,9 +42,60 @@
   display: grid;
   gap: 18px;
 }
+/* the parts of a simple page: a small heading, then text or a ruled list */
+.prose h2,
+.more h2 {
+  font-size: clamp(22px, 2.1vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.prose h2 {
+  margin-top: 22px;
+}
+.more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(44px, 5vw, 72px) clamp(32px, 5vw, 80px);
+  margin-top: clamp(56px, 7vw, 96px);
+}
+.more p {
+  margin-top: 12px;
+}
+.lines {
+  margin-top: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.lines li {
+  border-top: 1px solid var(--line);
+  padding: 13px 0;
+  text-wrap: pretty;
+}
+.lines b {
+  color: var(--navy);
+}
+/* a line that is a link: the whole line can be pressed */
+.lines li:has(> a) {
+  padding: 0;
+}
+.lines a {
+  display: block;
+  padding: 13px 0;
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+.lines a:hover {
+  color: var(--orange-deep);
+}
+@media (max-width: 760px) {
+  .more {
+    grid-template-columns: 1fr;
+  }
+}
 .back {
   display: inline-block;
-  margin-top: 36px;
+  margin-top: 27px;
+  padding-block: 9px;
 }
 .links {
   display: flex;
